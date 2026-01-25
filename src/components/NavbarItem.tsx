@@ -77,7 +77,8 @@ export default function NavbarItem({ href, label }: NavbarItemProps) {
             <a 
                 id={sectionId + "1"} 
                 href={href} 
-                className={`py-1 sm:py-2 hover:border-b-2 text-base sm:text-xl px-2 sm:px-4 hover:border-neutral-300 transition duration-500 ease-in-out ${isActive ? 'border-b-2 border-white' : 'border-b-black'}`}
+                className={`backdrop-blur-[4px] px-3 md:px-4 py-2 md:py-3 rounded-[64px] text-sm md:text-base font-medium text-neutral-900 hover:bg-neutral-100 transition-colors duration-200 ${isActive ? 'bg-neutral-100' : ''}`}
+                style={{ letterSpacing: '-0.32px', lineHeight: '1.2' }}
             >
                 {label}
             </a>

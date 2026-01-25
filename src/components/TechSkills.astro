@@ -1,41 +1,30 @@
 ---
-import { Image } from "astro:assets";
+import { getIconPath } from "@/lib/utils";
+
 interface Props {
     tech: string;
-    size: "small" | "medium" | "large";
+    size?: "small" | "medium" | "large";
     isLazy?: boolean;
 }
 
-const { tech, size, isLazy = true } = Astro.props;
+const { tech, size = "medium", isLazy = true } = Astro.props;
+
+const iconPath = getIconPath(tech);
 ---
 
-<div
-    class="bg-white rounded-lg p-2 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition-shadow duration-300 ease-in-out">
-    <div class="relative block">
-        <Image
-            src={`/assets/icons/${tech}.svg`}
-            alt={`${tech}`}
-            width={30}
-            height={30}
+<div class="bg-white flex gap-1.5 md:gap-2 items-center justify-center px-3 md:px-4 lg:px-6 py-2 md:py-2.5 lg:py-[14px] rounded-[64px] shrink-0 min-w-[100px] md:min-w-[180px] lg:w-fit hover:shadow-md transition-shadow">
+    <div class="h-6 md:h-8 lg:h-[43.902px] relative shrink-0 w-fit flex items-center justify-center bg-transparent">
+        <img
+            src={`/assets/icons/${iconPath}.svg`}
+            alt={tech}
+            width="40"
+            height="44"
             loading={isLazy ? "lazy" : "eager"}
-            class={`w-4 h-4 sm:w-8 sm:h-8 2xl:w-10 2xl:h-10`}
+            class="w-3/4 h-3/4 object-contain block"
+            style="display: block; background: transparent;"
         />
     </div>
-    <p class={`text-sm sm:text-lg 2xl:text-2xl text-neutral-950`}>
+    <p class="font-medium leading-[1.2] relative shrink-0 text-[#0f0f0f] text-base md:text-xl lg:text-[28px] text-center tracking-[-0.56px]">
         {tech}
     </p>
 </div>
-
-<style>
-    .small {
-        font-size: 0.875rem;
-    }
-
-    .medium {
-        font-size: 1rem;
-    }
-
-    .large {
-        font-size: 1.25rem;
-    }
-</style>

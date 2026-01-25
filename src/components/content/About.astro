@@ -1,11 +1,11 @@
 ---
-import AboutMotion from "../AboutMotion";
 import TechSkills from "../TechSkills.astro";
 
 const techSkills = [
     "Python",
     "PHP",
     "JavaScript",
+    "TypeScript",
     "TensorFlow",
     "Keras",
     "PyTorch",
@@ -15,23 +15,74 @@ const techSkills = [
     "Mediapipe",
     "XGBoost",
     "Flask",
+    "Laravel",
+    "Astro JS",
+    "Flutter",
+    "Mastra AI",
+    "LangChain",
+    "LangFuse",
+    "RoboFlow",
+    "Puppeteer",
     "Pandas",
     "NumPy",
     "Matplotlib",
     "Seaborn",
-    "Laravel",
-    "Astro JS",
     "MySQL",
     "Microsoft SQL Server",
+    "Firebase",
+    "Postgres",
+    "Supabase",
+    "Git",
+    "Docker",
+    "N8N",
 ];
 ---
 
-<section class="w-full h-fit overflow-hidden relative" id="about">
-    <AboutMotion client:load>
-        {
-            techSkills.map((tech: string) => (
-                <TechSkills tech={tech} size="medium" />
-            ))
-        }
-    </AboutMotion>
+<section class="w-full min-h-[383.707px] lg:h-fit overflow-hidden relative bg-[#f6f6f6] py-8 md:py-12 lg:py-16 xl:py-[60px]" id="about">
+    <div class="w-full max-w-full mx-auto px-5 md:px-10 lg:px-16 xl:px-20 flex flex-col gap-8 md:gap-12 lg:gap-16 xl:gap-[60px] items-center justify-center relative">
+        <div class="flex flex-col gap-6 items-start relative shrink-0 w-full">
+            <!-- Row 1 -->
+            <!-- <div class="flex gap-6 items-center justify-center relative shrink-0 w-full flex-wrap">
+                {techSkills.slice(0, 7).map((tech: string) => (
+                    <TechSkills tech={tech} />
+                ))}
+            </div> -->
+            <!-- Row 2 -->
+            <!-- <div class="flex gap-6 items-center justify-center relative shrink-0 w-full flex-wrap">
+                {techSkills.slice(7, 14).map((tech: string) => (
+                    <TechSkills tech={tech} />
+                ))}
+            </div> -->
+            <!-- Row 3 -->
+            <!-- <div class="flex gap-6 items-center justify-center relative shrink-0 w-full flex-wrap">
+                {techSkills.slice(14, 21).map((tech: string) => (
+                    <TechSkills tech={tech} />
+                ))}
+            </div> -->
+            <!-- Row 4 -->
+            <!-- <div class="flex gap-6 items-center justify-center relative shrink-0 w-full flex-wrap">
+                {techSkills.slice(21, 28).map((tech: string) => (
+                    <TechSkills tech={tech} />
+                ))}
+            </div> -->
+            <!-- Row 5 -->
+            <!-- <div class="flex gap-6 items-center justify-center relative shrink-0 w-full flex-wrap">
+                {techSkills.slice(28).map((tech: string) => (
+                    <TechSkills tech={tech} />
+                ))}
+            </div> -->
+            <div class="flex gap-6 items-center justify-center relative shrink-0 w-full flex-wrap">
+                {techSkills.map((tech: string) => (
+                    <TechSkills tech={tech} />
+                ))}
+            </div>
+        </div>
+        <!-- Gradient Overlays -->
+        <!-- <div class="absolute bg-gradient-to-r from-[33.134%] from-[rgba(255,255,255,0)] h-[384px] right-0 to-white top-[0.25px] w-[418px] pointer-events-none z-10"></div>
+        <div class="absolute flex h-[384px] items-center justify-center left-0 top-[0.25px] w-[418px] pointer-events-none z-10">
+            <div class="flex-none rotate-[180deg] scale-y-[-100%]">
+                <div class="bg-gradient-to-r from-[33.134%] from-[rgba(255,255,255,0)] h-[384px] to-white w-[418px]"></div>
+            </div>
+        </div> -->
+    </div>
 </section>

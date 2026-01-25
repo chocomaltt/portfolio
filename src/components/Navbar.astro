@@ -1,17 +1,14 @@
 ---
-import NavbarItem, { NavbarScroll } from "./NavbarItem";
+import NavbarItem from "./NavbarItem";
 ---
 
-<div class="w-full flex justify-center overflow-hidden static" id="navbar">
-    <NavbarScroll client:load>
-        <nav
-            class="fixed bottom-0 px-3.5 py-2 sm:px-7 sm:py-4 mb-3 w-fit rounded-full items-center flex justify-center bg-neutral-950 z-50">
-            <ul class="w-full flex justify-evenly font-semibold text-white">
-                <NavbarItem client:load href="#home" label="Home" />
-                <NavbarItem client:load href="#about" label="About" />
-                <NavbarItem client:load href="#experience" label="Experience" />
-                <NavbarItem client:load href="#projects" label="Projects" />
-            </ul>
-        </nav>
-    </NavbarScroll>
+<div class="w-full flex justify-center overflow-hidden fixed top-4 md:top-6 z-50 px-4" id="navbar">
+    <nav class="backdrop-blur-[4px] bg-white/80 px-4 md:px-6 lg:px-10 py-2 md:py-3 lg:py-4 rounded-[24px] shadow-sm">
+        <ul class="flex gap-0.5 md:gap-1 items-center">
+            <NavbarItem client:load href="#home" label="Home" />
+            <NavbarItem client:load href="#about" label="About" />
+            <NavbarItem client:load href="#experience" label="Experience" />
+            <NavbarItem client:load href="#projects" label="Projects" />
+        </ul>
+    </nav>
 </div>

@@ -1,33 +1,15 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { ProjectMeta } from "@/model/projects";
-import { motion, useInView } from "motion/react";
-import { cn } from "@/lib/utils";
+import { getIconPath } from "@/lib/utils";
 
 interface ProjectCardProps {
     project: ProjectMeta;
     href?: string;
-    isReverse?: boolean;
-    isFirst?: boolean;
 }
 
-const ProjectCard: React.FC<ProjectCardProps> = ({ project, href, isReverse, isFirst }) => {
-    const ref = useRef<HTMLDivElement>(null);
-    const inView = useInView(ref, { amount: 0.2, once: true });
+const ProjectCard: React.FC<ProjectCardProps> = ({ project, href }) => {
     const [imageExists, setImageExists] = useState<boolean | null>(null);
-    const [windowWidth, setWindowWidth] = useState<number>(typeof window !== 'undefined' ? window.innerWidth : 0);
-
-    // Handle window resize with proper cleanup
-    useEffect(() => {
-        const handleResize = () => {
-            setWindowWidth(window.innerWidth);
-        };
-
-        // Set initial value
-        setWindowWidth(window.innerWidth);
-
-        window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
-    }, []);
+    const [isExpanded, setIsExpanded] = useState(false);
 
     // Check if image exists
     useEffect(() => {
@@ -42,186 +24,245 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, href, isReverse, isF
         img.src = href;
     }, [href]);
 
-    const TechSkills = ({ stack }: { stack: string }) => (
-        <div
-            className="bg-white rounded-lg p-2 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition-shadow duration-300 ease-in-out">
-            <div className="relative block">
-                <img
-                    src={`/assets/icons/${stack}.svg`}
-                    alt={stack}
-                    width={30}
-                    height={30}
-                    loading="lazy"
-                    className="w-5 h-5 sm:w-7 sm:h-7 transition-transform"
-                />
-            </div>
-            <p className={cn("text-sm sm:text-lg text-neutral-950")}>
-                {stack}
-            </p>
-        </div>
-    );
+    // Get badge text based on project type
+    const getBadgeText = () => {
+        if (project.type?.toLowerCase().includes('mobile')) return 'Mobile App';
+        if (project.type?.toLowerCase().includes('website') || project.type?.toLowerCase().includes('web')) return 'Website App';
+        if (project.type?.toLowerCase().includes('deep learning') || project.type?.toLowerCase().includes('neural')) return 'Deep Learning';
+        if (project.type?.toLowerCase().includes('machine learning')) return 'Machine Learning';
+        return project.type || 'Project';
+    };
 
-    const GithubLink = ({ url, text }: { url: string, text: string }) => (
-        <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center w-fit gap-2 bg-white text-neutral-950 text-xs sm:text-base border-1 px-2 py-2 hover:scale-105 rounded-lg transition-all duration-300 sm:border-1 border-neutral-950 hover:border-2"
-        >
-            <img
-                src="/assets/icons/Github.svg"
-                alt="Github"
-                width={24}
-                height={24}
-                loading="lazy"
-                className="w-5 h-5"
-            />
-            <span className="text-center">{text}</span>
-        </a>
-    );
-
-    const ColabLink = ({ url, text }: { url: string, text: string }) => (
-        <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center w-fit gap-2 bg-neutral-700 text-white text-xs sm:text-sm px-2 py-2 hover:scale-105 rounded-lg transition-all duration-300"
-        >
-            <img
-                src="/assets/icons/Colab.svg"
-                alt="Colab"
-                width={24}
-                height={24}
-                loading="lazy"
-                className="w-5 h-5"
-            />
-            <span className="text-center">{text}</span>
-        </a>
-    );
+    // Get badge icon
+    const getBadgeIcon = () => {
+        const type = project.type?.toLowerCase() || '';
+        if (type.includes('mobile')) {
+            return (
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+            );
+        }
+        if (type.includes('website') || type.includes('web')) {
+            return (
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                </svg>
+            );
+        }
+        return (
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+        );
+    };
 
     return (
-        <>
-            {isFirst && (
-                <motion.div
-                    initial={{ opacity: 0, y: 50 }}
-                    whileInView={{
-                        opacity: 1,
-                        y: 0,
-                        transition: {
-                            duration: 0.8,
-                            ease: "easeOut"
-                        }
-                    }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    className="bg-neutral-950 py-1 sm:py-2 w-full rounded-full text-2xl sm:text-4xl font-medium text-white text-center"
-                >
-                    Projects
-                </motion.div>
-            )}
-
-            <div className="w-full h-full flex justify-center overflow-hidden mt-7">
-                <motion.div
-                    ref={ref}
-                    initial={{ translateX: isReverse ? 50 : -50, opacity: 0 }}
-                    animate={inView ? { translateX: 0, opacity: 1 } : {}}
-                    transition={{ type: "spring", damping: 50, duration: 0.2, delay: 0.1 }}
-                    className="flex items-center justify-center w-full mt-10 max-md:mt-0"
-                >
-                    <div className={cn(
-                        "flex self-center gap-4 max-2xl:flex-col-reverse 2xl:w-full",
-                        isReverse ? "flex-row-reverse" : "flex-row"
-                    )}>
-                        {imageExists && (
-                            <>
-                                {windowWidth <= 1024 ? (
-                                    <div className="w-full flex flex-col gap-4 order-1 2xl:hidden">
-                                        <img src={href} alt="cover" className="rounded-lg shadow-xl" loading="eager" />
-                                    </div>
-                                ) : (
-                                    <div className="w-full hidden flex-col gap-4 order-1 2xl:flex">
-                                        <img src={href} alt="cover" className="rounded-lg shadow-xl" loading="eager" />
-                                        <div className="flex flex-wrap gap-6 pt-2">
-                                            {project.stack.map((stack, index) => (
-                                                <TechSkills key={index} stack={stack} />
-                                            ))}
-                                        </div>
-                                    </div>
-                                )}
-                            </>
-                        )}
-                        <div className="w-full text-white flex flex-col gap-2">
-                            <p className="font-semibold text-2xl sm:text-4xl text-neutral-950">{project.title}</p>
-                            <p className="text-sm sm:text-lg bg-neutral-950 w-fit py-1 px-3 rounded-full text-white">{project.type}</p>
-                            <p className="text-sm sm:text-lg text-orange-500 font-semibold">{project.role}</p>
-                            <p className="text-sm sm:text-lg text-justify text-neutral-950 mt-2 sm:mt-4 leading-relaxed">{project.description}</p>
-
-                            {(project.sourceClient || project.sourceModel || project.sourceServer || project.sourceColab) && (
-                                <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-2 w-fit mt-4">
-                                    {project.sourceClient && (
-                                        <GithubLink url={project.sourceClient} text="Client Source" />
-                                    )}
-                                    {project.sourceServer && (
-                                        <GithubLink url={project.sourceServer} text="Server Source" />
-                                    )}
-                                    {project.sourceModel && (
-                                        <GithubLink url={project.sourceModel} text="Model Source" />
-                                    )}
-                                    {project.sourceColab && (
-                                        <ColabLink url={project.sourceColab} text="Open Colab" />
-                                    )}
-                                </div>
-                            )}
-
-                            {project?.contributors && (
-                                <div className="mt-4 sm:mt-6 w-full">
-                                    <p className="font-semibold text-base sm:text-xl text-neutral-950 mb-3">Contributors</p>
-                                    <div className="flex flex-wrap flex-col space-y-2">
-                                        {project.contributors.map((contributor, index) => (
-                                            <a key={index}
-                                                href={contributor.link || "#"}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="flex items-center gap-3 text-gray-300 hover:text-white bg-[#0077B5] hover:bg-blue-600 p-1 sm:p-2 rounded-lg transition-all duration-300 border-2 border-blue-500/50 hover:border-blue-700/60"
-                                            >
-                                                <div
-                                                    className="flex items-center justify-center w-5 h-5 sm:w-8 sm:h-8 rounded-full">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                        fill="currentColor"
-                                                        className="w-5 h-5 sm:w-7 sm:h-7 text-white">
-                                                        <path
-                                                            d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z" />
-                                                    </svg>
-                                                </div>
-                                                <div className="flex flex-col">
-                                                    <span className="font-medium text-white text-sm sm:text-lg">{contributor.name}</span>
-                                                    <span className="text-xs sm:text-base text-neutral-300">{contributor.role}</span>
-                                                </div>
-                                            </a>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-
-                            {imageExists && windowWidth <= 1024 && (
-                                <div className="flex flex-wrap gap-2 pt-2">
-                                    {project.stack.map((stack, index) => (
-                                        <TechSkills key={index} stack={stack} />
-                                    ))}
-                                </div>
-                            )}
-
-                            {!imageExists && (
-                                <div className="flex flex-wrap gap-2 pt-2">
-                                    {project.stack.map((stack, index) => (
-                                        <TechSkills key={index} stack={stack} />
-                                    ))}
-                                </div>
-                            )}
-                        </div>
+        <div className="flex flex-col gap-4 md:gap-5 lg:gap-6 items-start relative shrink-0 w-full">
+            {/* Image Container with Badge */}
+            <div className="bg-[#f6f6f6] flex flex-col gap-[11.151px] h-[250px] md:h-[300px] lg:h-[350px] xl:h-[400px] items-center justify-center overflow-hidden py-[14.868px] relative rounded-[16px] md:rounded-[20px] lg:rounded-[24px] shrink-0 w-full">
+                <style>{`
+                    @keyframes fadeIn {
+                        from { opacity: 0; transform: translateY(-10px); }
+                        to { opacity: 1; transform: translateY(0); }
+                    }
+                    .animate-fadeIn {
+                        animation: fadeIn 0.3s ease-out;
+                    }
+                `}</style>
+                {imageExists && (
+                    <div className="absolute inset-0 flex items-center justify-center">
+                        <img 
+                            src={href} 
+                            alt={project.title} 
+                            className="max-w-full max-h-full object-contain"
+                            loading="lazy"
+                        />
                     </div>
-                </motion.div>
+                )}
+                {/* Badge */}
+                <div className="absolute bg-white border border-[#d5d7da] flex gap-1.5 md:gap-2 items-center justify-center left-3 md:left-4 lg:left-5 px-2 md:px-3 lg:px-[14px] py-1.5 md:py-2 rounded-[64px] top-3 md:top-4 lg:top-5">
+                    <div className="w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6">
+                        {getBadgeIcon()}
+                    </div>
+                    <p className="font-medium leading-[1.2] relative shrink-0 text-[#717680] text-xs md:text-sm lg:text-[16px] text-center tracking-[-0.32px]">
+                        {getBadgeText()}
+                    </p>
+                </div>
             </div>
-        </>
+
+            {/* Project Details */}
+            <div className="flex flex-col gap-6 items-start relative shrink-0 w-full">
+                {/* Title with Collapse/Expand Toggle */}
+                <div className="flex items-center justify-between relative shrink-0 w-full gap-4">
+                    <p className="font-medium leading-[1.2] relative shrink-0 text-[#0f0f0f] text-xl md:text-2xl lg:text-[28px] tracking-[-0.56px] flex-1">
+                        {project.title}
+                    </p>
+                    <button 
+                        onClick={() => setIsExpanded(!isExpanded)}
+                        className="bg-[#0f0f0f] flex items-center justify-center p-3 md:p-4 relative rounded-[42.667px] shrink-0 size-10 md:size-[40px] hover:bg-[#2a2a2a] transition-colors flex-shrink-0"
+                        aria-label={isExpanded ? "Collapse details" : "Expand details"}
+                    >
+                        <svg 
+                            className={`w-5 h-5 md:w-6 md:h-6 text-white transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} 
+                            fill="none" 
+                            stroke="currentColor" 
+                            viewBox="0 0 24 24"
+                        >
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                </div>
+
+                {/* Project Info - Collapsible */}
+                {isExpanded && (
+                <div className="flex flex-col gap-6 md:gap-8 lg:gap-10 items-start relative shrink-0 w-full animate-fadeIn">
+                    <div className="flex flex-col gap-4 md:gap-5 lg:gap-6 items-start relative shrink-0 w-full">
+                        {/* Project Description */}
+                        <div className="flex flex-col md:flex-row font-medium gap-3 md:gap-[60px] items-start leading-[1.2] relative shrink-0 text-base md:text-lg lg:text-[20px] tracking-[-0.4px] w-full">
+                            <p className="relative shrink-0 text-[#a4a7ae] w-full md:w-[160px]">
+                                Project Description
+                            </p>
+                            <p className="flex-[1_0_0] min-h-px min-w-px relative text-[#0f0f0f]">
+                                {project.description}
+                            </p>
+                        </div>
+
+                        {/* Role */}
+                        <div className="flex flex-col md:flex-row font-medium gap-3 md:gap-[60px] items-start leading-[1.2] relative shrink-0 text-base md:text-lg lg:text-[20px] tracking-[-0.4px] w-full">
+                            <p className="relative shrink-0 text-[#a4a7ae] w-full md:w-[160px]">
+                                Role
+                            </p>
+                            <p className="flex-[1_0_0] min-h-px min-w-px relative text-[#0f0f0f]">
+                                {project.role}
+                            </p>
+                        </div>
+
+                        {/* Contributors */}
+                        {project.contributors && project.contributors.length > 0 && (
+                            <div className="flex flex-col md:flex-row gap-3 md:gap-[60px] items-start relative shrink-0 w-full">
+                                <p className="font-medium leading-[1.2] relative shrink-0 text-[#a4a7ae] text-base md:text-lg lg:text-[20px] tracking-[-0.4px] w-full md:w-[160px]">
+                                    Contributors
+                                </p>
+                                <div className="flex flex-[1_0_0] flex-col gap-4 md:gap-5 items-start justify-center min-h-px min-w-px relative">
+                                    {project.contributors.map((contributor, index) => (
+                                        <a
+                                            key={index}
+                                            href={contributor.link || '#'}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="flex gap-2 items-start relative shrink-0 w-full hover:opacity-80 transition-opacity cursor-pointer group"
+                                        >
+                                            <div className="h-[25.325px] relative shrink-0 w-[30px] text-[#0f0f0f] group-hover:text-[#e37125] transition-colors">
+                                                <svg className="w-[30px] h-[25.325px]" fill="currentColor" viewBox="0 0 24 24">
+                                                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                                </svg>
+                                            </div>
+                                            <div className="flex flex-[1_0_0] flex-col font-medium gap-1 items-start justify-center leading-[1.2] min-h-px min-w-px relative text-base md:text-lg lg:text-[20px] tracking-[-0.4px]">
+                                                <p className="relative shrink-0 text-[#0f0f0f] group-hover:text-[#e37125] transition-colors">
+                                                    {contributor.name}
+                                                </p>
+                                                <p className="min-w-full relative shrink-0 text-[#a4a7ae]">
+                                                    {contributor.role}
+                                                </p>
+                                            </div>
+                                        </a>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Tech Stack (if exists) */}
+                        {project.stack && project.stack.length > 0 && (
+                            <div className="flex flex-col md:flex-row gap-3 md:gap-[60px] items-start relative shrink-0 w-full">
+                                <p className="font-medium leading-[1.2] relative shrink-0 text-[#a4a7ae] text-base md:text-lg lg:text-[20px] tracking-[-0.4px] w-full md:w-[160px]">
+                                    Tech Stack
+                                </p>
+                                <div className="content-center flex flex-[1_0_0] flex-wrap gap-2 md:gap-3 items-center min-h-px min-w-px relative">
+                                    {project.stack.map((tech, index) => {
+                                        const iconPath = getIconPath(tech);
+                                        
+                                        return (
+                                            <div key={index} className="bg-[#f6f6f6] border border-[#d5d7da] flex gap-1.5 md:gap-2 items-center justify-center px-3 md:px-[14px] py-1.5 md:py-2 rounded-[64px] shrink-0">
+                                                <div className="h-5 md:h-6 lg:h-[26.341px] relative shrink-0 w-5 md:w-6 lg:w-[24px] flex items-center justify-center bg-transparent">
+                                                    <img
+                                                        src={`/assets/icons/${iconPath}.svg`}
+                                                        alt={tech}
+                                                        className="w-full h-full object-contain block"
+                                                        style={{ display: 'block', background: 'transparent' }}
+                                                        loading="lazy"
+                                                        onError={(e) => {
+                                                            // Hide icon if it fails to load
+                                                            (e.target as HTMLImageElement).style.display = 'none';
+                                                        }}
+                                                    />
+                                                </div>
+                                                <p className="font-medium leading-[1.2] relative shrink-0 text-[#717680] text-sm md:text-base lg:text-[18px] text-center tracking-[-0.36px]">
+                                                    {tech}
+                                                </p>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        )}
+                    </div>
+
+                    {/* Action Buttons */}
+                    <div className="flex flex-wrap gap-2 md:gap-3 items-start relative shrink-0 w-full">
+                        {project.sourceClient && (
+                            <a
+                                href={project.sourceClient}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="bg-white border border-[#a4a7ae] flex gap-1.5 md:gap-2 items-center justify-center px-4 md:px-6 py-3 md:py-4 rounded-[14px] shrink-0 hover:bg-neutral-50 transition-colors"
+                            >
+                                <svg className="h-5 md:h-6 relative shrink-0 w-5 md:w-6 text-[#0f0f0f]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                </svg>
+                                <p className="font-medium leading-[1.2] relative shrink-0 text-[#0f0f0f] text-sm md:text-base lg:text-[20px] text-center tracking-[-0.4px]">
+                                    Client Source
+                                </p>
+                            </a>
+                        )}
+                        {project.sourceModel && (
+                            <a
+                                href={project.sourceModel}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="bg-white border border-[#a4a7ae] flex gap-1.5 md:gap-2 items-center justify-center px-4 md:px-6 py-3 md:py-4 rounded-[14px] shrink-0 hover:bg-neutral-50 transition-colors"
+                            >
+                                <svg className="h-5 md:h-6 relative shrink-0 w-5 md:w-6 text-[#0f0f0f]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                </svg>
+                                <p className="font-medium leading-[1.2] relative shrink-0 text-[#0f0f0f] text-sm md:text-base lg:text-[20px] text-center tracking-[-0.4px]">
+                                    Model Source
+                                </p>
+                            </a>
+                        )}
+                        {project.sourceColab && (
+                            <a
+                                href={project.sourceColab}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="bg-[#e37125] flex gap-1.5 md:gap-2 items-center justify-center px-4 md:px-6 py-3 md:py-4 rounded-[14px] shrink-0 hover:bg-[#d1651f] transition-colors"
+                            >
+                                <img
+                                    src="/assets/icons/Colab.svg"
+                                    alt="Colab"
+                                    className="h-4 md:h-5 lg:h-[18.746px] relative shrink-0 w-6 md:w-7 lg:w-8"
+                                    loading="lazy"
+                                />
+                                <p className="font-medium leading-[1.2] relative shrink-0 text-white text-sm md:text-base lg:text-[20px] text-center tracking-[-0.4px]">
+                                    Open Colab
+                                </p>
+                            </a>
+                        )}
+                    </div>
+                </div>
+                )}
+            </div>
+        </div>
     );
 };
 

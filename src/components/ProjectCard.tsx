@@ -10,6 +10,8 @@ interface ProjectCardProps {
 const ProjectCard: React.FC<ProjectCardProps> = ({ project, href }) => {
     const [imageExists, setImageExists] = useState<boolean | null>(null);
     const [isExpanded, setIsExpanded] = useState(false);
+    const missingProjectImage = project.hasImage === false || imageExists === false;
+    const hasProjectImage = !missingProjectImage;
 
     // Check if image exists
     useEffect(() => {
@@ -59,40 +61,51 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, href }) => {
 
     return (
         <div className="flex flex-col gap-4 md:gap-5 lg:gap-6 items-start relative shrink-0 w-full">
-            {/* Image Container with Badge */}
-            <div className="bg-[#f6f6f6] flex flex-col gap-[11.151px] h-[250px] md:h-[300px] lg:h-[350px] xl:h-[400px] items-center justify-center overflow-hidden py-[14.868px] relative rounded-[16px] md:rounded-[20px] lg:rounded-[24px] shrink-0 w-full">
-                <style>{`
-                    @keyframes fadeIn {
-                        from { opacity: 0; transform: translateY(-10px); }
-                        to { opacity: 1; transform: translateY(0); }
-                    }
-                    .animate-fadeIn {
-                        animation: fadeIn 0.3s ease-out;
-                    }
-                `}</style>
-                {imageExists && (
-                    <div className="absolute inset-0 flex items-center justify-center">
-                        <img 
-                            src={href} 
-                            alt={project.title} 
-                            className="max-w-full max-h-full object-contain"
-                            loading="lazy"
-                        />
+            <style>{`
+                @keyframes fadeIn {
+                    from { opacity: 0; transform: translateY(-10px); }
+                    to { opacity: 1; transform: translateY(0); }
+                }
+                .animate-fadeIn {
+                    animation: fadeIn 0.3s ease-out;
+                }
+            `}</style>
+
+            {hasProjectImage && (
+                <div className="bg-[#f6f6f6] flex flex-col gap-[11.151px] h-[250px] md:h-[300px] lg:h-[350px] xl:h-[400px] items-center justify-center overflow-hidden py-[14.868px] relative rounded-[16px] md:rounded-[20px] lg:rounded-[24px] shrink-0 w-full">
+                    {imageExists && (
+                        <div className="absolute inset-0 flex items-center justify-center">
+                            <img
+                                src={href}
+                                alt={project.title}
+                                className="max-w-full max-h-full object-contain"
+                                loading="lazy"
+                            />
+                        </div>
+                    )}
+                    <div className="absolute bg-white border border-[#d5d7da] flex gap-1.5 md:gap-2 items-center justify-center left-3 md:left-4 lg:left-5 px-2 md:px-3 lg:px-[14px] py-1.5 md:py-2 rounded-[64px] top-3 md:top-4 lg:top-5">
+                        <div className="w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6">
+                            {getBadgeIcon()}
+                        </div>
+                        <p className="font-medium leading-[1.2] relative shrink-0 text-[#717680] text-xs md:text-sm lg:text-[16px] text-center tracking-[-0.32px]">
+                            {getBadgeText()}
+                        </p>
                     </div>
-                )}
-                {/* Badge */}
-                <div className="absolute bg-white border border-[#d5d7da] flex gap-1.5 md:gap-2 items-center justify-center left-3 md:left-4 lg:left-5 px-2 md:px-3 lg:px-[14px] py-1.5 md:py-2 rounded-[64px] top-3 md:top-4 lg:top-5">
-                    <div className="w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6">
-                        {getBadgeIcon()}
-                    </div>
-                    <p className="font-medium leading-[1.2] relative shrink-0 text-[#717680] text-xs md:text-sm lg:text-[16px] text-center tracking-[-0.32px]">
-                        {getBadgeText()}
-                    </p>
                 </div>
-            </div>
+            )}
 
             {/* Project Details */}
             <div className="flex flex-col gap-6 items-start relative shrink-0 w-full">
+                {missingProjectImage && (
+                    <div className="bg-[#f6f6f6] border border-[#d5d7da] flex gap-1.5 md:gap-2 items-center justify-center px-3 md:px-[14px] py-2 rounded-[64px]">
+                        <div className="w-4 h-4 md:w-5 md:h-5 text-[#717680]">
+                            {getBadgeIcon()}
+                        </div>
+                        <p className="font-medium leading-[1.2] text-[#717680] text-sm md:text-base text-center tracking-[-0.32px]">
+                            {getBadgeText()}
+                        </p>
+                    </div>
+                )}
                 {/* Title with Collapse/Expand Toggle */}
                 <div className="flex items-center justify-between relative shrink-0 w-full gap-4">
                     <p className="font-medium leading-[1.2] relative shrink-0 text-[#0f0f0f] text-xl md:text-2xl lg:text-[28px] tracking-[-0.56px] flex-1">
@@ -100,11 +113,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, href }) => {
                     </p>
                     <button 
                         onClick={() => setIsExpanded(!isExpanded)}
-                        className="bg-[#0f0f0f] flex items-center justify-center p-3 md:p-4 relative rounded-[42.667px] shrink-0 size-10 md:size-[40px] hover:bg-[#2a2a2a] transition-colors flex-shrink-0"
+                        className="bg-[#0f0f0f] flex items-center justify-center p-3 md:p-4 relative rounded-[42.667px] shrink-0 size-12 md:size-14 hover:bg-[#2a2a2a] transition-colors"
                         aria-label={isExpanded ? "Collapse details" : "Expand details"}
                     >
                         <svg 
-                            className={`w-5 h-5 md:w-6 md:h-6 text-white transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} 
+                            className={`w-7 h-7 md:w-8 md:h-8 text-white transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} 
                             fill="none" 
                             stroke="currentColor" 
                             viewBox="0 0 24 24"

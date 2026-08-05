@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import RotatingRole from './RotatingRole';
 
 interface SplashScreenProps {
   duration?: number; // Duration (in ms) for progress to reach 100%
@@ -67,7 +68,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ duration = 2000 }) => {
                 Reza Arya Wijaya
               </h1>
               <p className="text-base md:text-lg lg:text-xl text-[#a4a7ae] font-medium">
-                Junior AI Engineer
+                <RotatingRole />
               </p>
             </motion.div>
 

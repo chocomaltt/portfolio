@@ -46,7 +46,11 @@ export function getIconPath(techName: string): string {
     "N8N": "N8N",
     "Node JS": "Node JS",
     "OpenRouter": "OpenRouter",
-    "PyGUI": "Python", // Maps to Python icon
+    "PyGUI": "Python",
+    "Next JS": "Next JS",
+    "Higgsfield Cloud API": "Higgsfield",
+    "Qdrant" : "Qdrant",
+    "Weights and Biases": "Weights and Biases",
   };
   
   return iconMap[techName] || "Python";

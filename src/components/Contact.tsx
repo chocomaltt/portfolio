@@ -1,6 +1,6 @@
 import React from 'react';
 import {Mail, FileUser} from "lucide-react";
-import cv from "@/assets/CV_Machine Learning Engineer Intern_Reza Arya Wijaya.pdf";
+import cv from "@/assets/Reza Arya Wijaya - ML Engineer.pdf";
 
 const social = [
     {

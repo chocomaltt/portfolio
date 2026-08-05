@@ -6,6 +6,7 @@ const projectCollection = defineCollection({
         type: z.string(),
         role: z.string().nullable().optional(),
         hasImage: z.boolean().default(true),
+        image: z.string().nullable().default(null),
         date: z.coerce.date(),
         description: z.string(),
         demo: z.string().url().nullable().default(null),

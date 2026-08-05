@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 export const ROTATING_ROLES = [
   'AI Engineer',
@@ -24,11 +24,6 @@ const RotatingRole: React.FC<RotatingRoleProps> = ({
   const [displayedRole, setDisplayedRole] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const currentRole = ROTATING_ROLES[roleIndex];
-  const minWidth = useMemo(
-    () => Math.min(...ROTATING_ROLES.map((role) => role.length)),
-    [],
-  );
-
   useEffect(() => {
     const fullRoleTyped = displayedRole === currentRole;
     const roleDeleted = displayedRole === '';
@@ -60,7 +55,6 @@ const RotatingRole: React.FC<RotatingRoleProps> = ({
   return (
     <span
       className={`inline-block whitespace-nowrap transition-colors duration-300 ${className}`}
-      style={{ minWidth: `${minWidth}ch` }}
       aria-live="polite"
     >
       <span>{displayedRole || ' '}</span>

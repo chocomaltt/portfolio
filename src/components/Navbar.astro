@@ -2,9 +2,9 @@
 import NavbarItem from "./NavbarItem";
 ---
 
-<div class="w-full flex justify-center overflow-hidden fixed top-4 md:top-6 z-50 px-4" id="navbar">
-    <nav class="backdrop-blur-[4px] bg-white/80 px-4 md:px-6 lg:px-10 py-2 md:py-3 lg:py-4 rounded-[24px] shadow-sm">
-        <ul class="flex gap-0.5 md:gap-1 items-center">
+<div class="w-full flex justify-center overflow-hidden fixed top-3 md:top-6 z-50 px-2 sm:px-4" id="navbar">
+    <nav class="backdrop-blur-[4px] bg-white/80 max-w-full px-2 sm:px-4 md:px-6 lg:px-10 py-2 md:py-3 lg:py-4 rounded-[20px] md:rounded-[24px] shadow-sm overflow-x-auto">
+        <ul class="flex gap-0.5 md:gap-1 items-center min-w-max">
             <NavbarItem client:load href="#home" label="Home" />
             <NavbarItem client:load href="#about" label="About" />
             <NavbarItem client:load href="#experience" label="Experience" />

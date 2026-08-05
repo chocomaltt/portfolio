@@ -12,7 +12,7 @@ const { tech, size = "medium", isLazy = true } = Astro.props;
 const iconPath = getIconPath(tech);
 ---
 
-<div class="bg-white flex gap-1.5 md:gap-2 items-center justify-center px-3 md:px-4 lg:px-6 py-2 md:py-2.5 lg:py-[14px] rounded-[64px] shrink-0 min-w-[100px] md:min-w-[180px] lg:w-fit hover:shadow-md transition-shadow">
+<div class="bg-white flex gap-1.5 md:gap-2 items-center justify-center px-3 md:px-4 lg:px-6 py-2 md:py-2.5 lg:py-[14px] rounded-[64px] max-w-full min-w-[100px] md:min-w-[180px] lg:w-fit hover:shadow-md transition-shadow">
     <div class="h-6 md:h-8 lg:h-[43.902px] relative shrink-0 w-fit flex items-center justify-center bg-transparent">
         <img
             src={`/assets/icons/${iconPath}.svg`}
@@ -24,7 +24,7 @@ const iconPath = getIconPath(tech);
             style="display: block; background: transparent;"
         />
     </div>
-    <p class="font-medium leading-[1.2] relative shrink-0 text-[#0f0f0f] text-base md:text-xl lg:text-[28px] text-center tracking-[-0.56px]">
+    <p class="font-medium leading-[1.2] relative text-[#0f0f0f] text-sm sm:text-base md:text-xl lg:text-[28px] text-center tracking-[-0.32px] md:tracking-[-0.56px] break-words">
         {tech}
     </p>
 </div>

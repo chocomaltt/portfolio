@@ -1,57 +1,68 @@
-import { clsx, type ClassValue } from "clsx"
-import { twMerge } from "tailwind-merge"
-
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
-}
+const ICON_FILE_MAP: Record<string, string> = {
+  "Python": "Python.svg",
+  "PHP": "PHP.svg",
+  "JavaScript": "JavaScript.svg",
+  "TypeScript": "TypeScript.svg",
+  "TensorFlow": "TensorFlow.svg",
+  "Keras": "Keras.svg",
+  "PyTorch": "PyTorch.svg",
+  "Ultralytics YOLO": "Ultralytics YOLO.svg",
+  "Scikit-Learn": "Scikit-Learn.svg",
+  "OpenCV": "OpenCV.svg",
+  "Mediapipe": "Mediapipe.svg",
+  "MediaPipe": "Mediapipe.svg",
+  "XGBoost": "XGBoost.svg",
+  "FastAPI": "FastAPI.svg",
+  "Flask": "Flask.svg",
+  "Laravel": "Laravel.svg",
+  "Astro JS": "Astro JS.svg",
+  "Flutter": "Flutter.svg",
+  "Mastra AI": "Mastra AI.svg",
+  "LangChain": "LangChain.svg",
+  "LangFuse": "LangFuse.svg",
+  "RoboFlow": "RoboFlow.svg",
+  "Puppeteer": "Puppeteer.svg",
+  "Pandas": "Pandas.svg",
+  "NumPy": "NumPy.svg",
+  "Matplotlib": "Matplotlib.svg",
+  "Seaborn": "Seaborn.svg",
+  "MySQL": "MySQL.svg",
+  "Microsoft SQL Server": "Microsoft SQL Server.svg",
+  "Firebase": "Firebase.svg",
+  "Postgres": "Postgres.svg",
+  "PostgreSQL": "Postgres.svg",
+  "Supabase": "Supabase.svg",
+  "Git": "Git.svg",
+  "GitHub": "Github.svg",
+  "Docker": "Docker.svg",
+  "N8N": "N8N.svg",
+  "n8n": "N8N.svg",
+  "Node JS": "Node JS.svg",
+  "OpenRouter": "OpenRouter.svg",
+  "PyGUI": "Python.svg",
+  "Next JS": "Next JS.svg",
+  "TailwindCSS": "TailwindCSS.svg",
+  "Higgsfield": "Higgsfield.svg",
+  "Higgsfield Cloud API": "Higgsfield.svg",
+  "Qdrant": "Qdrant.svg",
+  "Weights and Biases": "Weights and Biases.webp",
+  "wandb": "Weights and Biases.webp",
+  "Sentry": "Sentry.svg",
+  "FastF1": "FastF1.svg",
+  "Looker Studio": "Looker Studio.svg",
+  "GA4": "GA4.svg",
+  "GSC": "GSC.svg",
+  "GTM": "GTM.svg",
+  "Claude Code": "Claude Code.svg",
+  "Antigravity": "Antigravity.svg",
+  "RAG": "RAG.svg",
+};
 
 /**
- * Maps technology names to their corresponding icon file names.
- * Returns the icon path for a given technology name, with fallback to "Python".
+ * Returns the public asset URL for a technology icon, or null if no icon exists.
  */
-export function getIconPath(techName: string): string {
-  const iconMap: Record<string, string> = {
-    "Python": "Python",
-    "PHP": "PHP",
-    "JavaScript": "JavaScript",
-    "TypeScript": "TypeScript",
-    "TensorFlow": "TensorFlow",
-    "Keras": "Keras",
-    "PyTorch": "PyTorch",
-    "Ultralytics YOLO": "Ultralytics YOLO",
-    "Scikit-Learn": "Scikit-Learn",
-    "OpenCV": "OpenCV",
-    "Mediapipe": "Mediapipe",
-    "XGBoost": "XGBoost",
-    "Flask": "Flask",
-    "Laravel": "Laravel",
-    "Astro JS": "Astro JS",
-    "Flutter": "Flutter",
-    "Mastra AI": "Mastra AI",
-    "LangChain": "LangChain",
-    "LangFuse": "LangFuse",
-    "RoboFlow": "RoboFlow",
-    "Puppeteer": "Puppeteer",
-    "Pandas": "Pandas",
-    "NumPy": "NumPy",
-    "Matplotlib": "Matplotlib",
-    "Seaborn": "Seaborn",
-    "MySQL": "MySQL",
-    "Microsoft SQL Server": "Microsoft SQL Server",
-    "Firebase": "Firebase",
-    "Postgres": "Postgres",
-    "Supabase": "Supabase",
-    "Git": "Github",
-    "Docker": "Docker",
-    "N8N": "N8N",
-    "Node JS": "Node JS",
-    "OpenRouter": "OpenRouter",
-    "PyGUI": "Python",
-    "Next JS": "Next JS",
-    "Higgsfield Cloud API": "Higgsfield",
-    "Qdrant" : "Qdrant",
-    "Weights and Biases": "Weights and Biases",
-  };
-  
-  return iconMap[techName] || "Python";
+export function getIconSrc(techName: string): string | null {
+  const fileName = ICON_FILE_MAP[techName];
+  if (!fileName) return null;
+  return `/assets/icons/${encodeURIComponent(fileName)}`;
 }

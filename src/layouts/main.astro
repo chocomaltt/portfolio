@@ -1,18 +1,70 @@
 ---
 import "../styles/global.css";
 import Navbar from "../components/Navbar.astro";
-const { content } = Astro.props;
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = "Reza Arya Wijaya — Data Analyst, AI & ML Engineer",
+	description = "Portfolio of Reza Arya Wijaya — Data Analyst, AI Engineer, and ML Engineer shipping data-driven products from model experiments and analytics pipelines to production APIs.",
+} = Astro.props;
+const canonicalUrl = "https://reza-portfolio.my.id/";
 ---
 
+<!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#ffffff" />
+		<link rel="canonical" href={canonicalUrl} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<title>Reza Arya Wijaya Portfolio</title>
+
+		<!-- Open Graph / Social -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+
+		<!-- Fonts (non-blocking fallback alongside native SF Pro) -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+		/>
+
+		<!-- Google Tag Manager / GA4 -->
+		<script is:inline>
+			window.dataLayer = window.dataLayer || [];
+			window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+			function gtag(){window.dataLayer.push(arguments);}
+			gtag('js', new Date());
+		</script>
+		<script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-WRTMGDSL"></script>
 	</head>
-	<body class="bg-white overflow-x-hidden">
-		<slot />
+	<body class="bg-white text-[#0f0f0f] overflow-x-hidden">
+		<!-- Google Tag Manager (noscript) -->
+		<noscript>
+			<iframe
+				src="https://www.googletagmanager.com/ns.html?id=GTM-WRTMGDSL"
+				height="0"
+				width="0"
+				style="display:none;visibility:hidden"
+			></iframe>
+		</noscript>
+
 		<Navbar />
+		<main>
+			<slot />
+		</main>
 	</body>
 </html>

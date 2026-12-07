@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none">
+  <defs>
+    <linearGradient id="agGrad" x1="3" y1="21" x2="21" y2="3" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4285F4"/>
+      <stop offset="50%" stop-color="#9B72CB"/>
+      <stop offset="100%" stop-color="#E37125"/>
+    </linearGradient>
+  </defs>
+  <path d="M12 3.2L4.2 20.2c-.3.6.3 1.2.9.9l5.5-2.6c.9-.4 1.9-.4 2.8 0l5.5 2.6c.6.3 1.2-.3.9-.9L12 3.2z" fill="url(#agGrad)"/>
+  <circle cx="12" cy="11.5" r="2.2" fill="#FFFFFF"/>
+</svg>

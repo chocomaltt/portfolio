@@ -1,111 +1,113 @@
 ---
-import { getIconPath } from "@/lib/utils";
+import { getIconSrc } from "@/lib/utils";
 
 const experiences = [
+    {
+        company: "Cmlabs",
+        location: "Remote, Indonesia",
+        duration: "Sep 2026 – Present",
+        description: "Automated monthly SEO reporting with n8n and Claude Code, consolidating data from GA4, GSC, GTM, and Looker Studio. Improved Google Sheets queries to support reliable reporting.",
+        technologies: ["N8N", "Claude Code", "Looker Studio", "GA4", "GSC", "GTM"],
+        role: "Data Analyst (Full-time)"
+    },
     {
         company: "DOT Indonesia",
         location: "Malang, Indonesia",
         duration: "Jan 2026 – Feb 2026",
-        description: "Migrated BikinKonten's generation flow from legacy Puppeteer automation to the Higgsfield API, reducing computational overhead by 40%. Engineered a fault-tolerant real-time delivery system with SSE and Supabase polling, then stabilized releases by building CI/CD pipelines and integrating Sentry for production error monitoring.",
-        technologies: ["TypeScript", "Next JS", "Supabase", "Higgsfield"],
+        description: "Cut compute overhead by 40% by replacing Puppeteer-based content generation with the Higgsfield API, adding real-time delivery via SSE and Supabase polling. Built CI/CD pipelines and integrated Sentry for error monitoring.",
+        technologies: ["TypeScript", "Next JS", "Supabase", "Higgsfield Cloud API", "Sentry"],
         role: "AI Engineer Freelance"
     },
     {
         company: "DOT Indonesia",
         location: "Malang, Indonesia",
         duration: "Jul 2025 – Dec 2025",
-        description: "Engineered an autonomous customer-service agent with Mastra AI and OpenRouter LLMs, using RAG-enabled context retrieval and an n8n sub-agent to automate Google Sheets booking management and accelerate off-hours response times by 90%. Integrated n8n with GitLab, Sentry, and Google Sheets to reduce manual bug-tracking and project-reporting work by 45%, while building an internal Vertex API content tool and Puppeteer-based Higgsfield automation to streamline enterprise content generation workflows.",
-        technologies: ["Python", "Mastra AI", "LangChain", "LangFuse", "OpenRouter", "N8N"],
+        description: "Built a Mastra AI agent with RAG and an n8n booking sub-agent for Google Sheets, accelerating off-hours customer responses by 90%. Integrated n8n with GitLab, Sentry, and Google Sheets, reducing manual bug-tracking and reporting effort by 45%, and automated Higgsfield content workflows using Puppeteer and an internal Vertex API tool.",
+        technologies: ["Python", "Mastra AI", "LangChain", "LangFuse", "OpenRouter", "N8N", "Puppeteer", "Sentry"],
         role: "AI Engineer Intern"
     },
     {
         company: "PT. Graha Sarana Gresik",
         location: "Gresik, Indonesia",
         duration: "Jan 2025 – Jul 2025",
-        description: "Working on a basic NLP model for digital mailing system within the Engineering and Development division. Developed a hand tracking model for side project using Mediapipe, OpenCV, and PyGUI, achieving real-time performance for mouse gesture control.",
+        description: "Built an NLP model and end-to-end system to automate internal mailing workflows. Developed real-time hand-gesture mouse control using MediaPipe, OpenCV, and PyGUI.",
         technologies: ["Python", "Mediapipe", "OpenCV", "PyGUI"],
         role: "Machine Learning Engineer Intern"
     }
 ];
 ---
 
-<section class="w-full min-h-[664.682px] overflow-x-hidden relative bg-white py-10 md:py-16 lg:py-20 xl:py-[80px]" id="experience">
-    <div class="w-full max-w-[1280px] mx-auto px-5 md:px-10 lg:px-16 xl:px-20 flex flex-col gap-8 md:gap-12 lg:gap-16 xl:gap-[60px] items-start">
-        <h2 class="text-2xl md:text-3xl lg:text-4xl xl:text-[40px] font-medium leading-[1.2] tracking-[-0.8px] text-[#0f0f0f] w-full">
+<section class="w-full overflow-x-hidden relative bg-white py-12 md:py-16 lg:py-20 scroll-mt-20" id="experience">
+    <div class="w-full max-w-[1280px] mx-auto px-5 md:px-10 lg:px-16 xl:px-20 flex flex-col gap-8 md:gap-12 items-start">
+        <h2 class="text-2xl md:text-3xl lg:text-4xl xl:text-[40px] font-medium leading-[1.2] tracking-[-0.02em] text-[#0f0f0f] w-full">
             Professional <span class="text-[#e37125]">Experience</span>
         </h2>
-        
-        <div class="flex flex-col gap-6 md:gap-8 lg:gap-10 xl:gap-[40px] items-start relative shrink-0 w-full">
-            {experiences.map((exp, index) => (
-                <>
-                    <div class="flex flex-col lg:flex-row gap-6 lg:gap-10 xl:gap-20 items-start relative shrink-0 w-full">
-                        <!-- Left Column: Company Info -->
-                        <div class="flex flex-col gap-4 items-start relative shrink-0 w-full lg:w-[320px]">
-                            <div class="flex gap-2 items-center relative w-full min-w-0">
-                                <div class="relative shrink-0 size-6 md:size-7 lg:size-8">
-                                    <svg class="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                                    </svg>
-                                </div>
-                                <div class="flex min-w-0 flex-col">
-                                    <p class="font-medium leading-[1.2] relative text-[#0f0f0f] text-xl md:text-2xl lg:text-[28px] tracking-[-0.56px] break-words">
-                                        {exp.company}
+
+        <div class="flex flex-col divide-y divide-[#e9eaeb] w-full">
+            {experiences.map((exp) => (
+                <article class="grid grid-cols-1 lg:grid-cols-[290px_1fr] gap-4 lg:gap-12 xl:gap-16 py-7 md:py-9 first:pt-0 last:pb-0 items-start">
+                    <!-- Left Column: Company Info -->
+                    <div class="flex flex-col gap-2.5 items-start min-w-0">
+                        <div class="flex gap-2.5 items-start w-full min-w-0">
+                            <span class="relative shrink-0 size-6 md:size-7 mt-0.5 text-[#0f0f0f]">
+                                <svg class="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                                </svg>
+                            </span>
+                            <div class="flex min-w-0 flex-col gap-0.5">
+                                <h3 class="font-semibold leading-[1.25] text-[#0f0f0f] text-xl md:text-2xl tracking-[-0.02em] break-words">
+                                    {exp.company}
+                                </h3>
+                                {exp.location && (
+                                    <p class="font-medium leading-[1.3] text-[#717680] text-sm md:text-base break-words">
+                                        {exp.location}
                                     </p>
-                                    {exp.location && (
-                                        <p class="font-medium leading-[1.2] relative text-[#a4a7ae] text-sm md:text-base tracking-[-0.32px] break-words">
-                                            {exp.location}
-                                        </p>
-                                    )}
-                                </div>
+                                )}
                             </div>
-                            <p class="font-medium leading-[1.2] relative text-[#a4a7ae] text-base md:text-lg lg:text-[20px] tracking-[-0.4px] break-words">
-                                {exp.duration}
-                            </p>
                         </div>
-                        
-                        <!-- Middle Column: Description & Tech -->
-                        <div class="flex w-full lg:flex-[1_1_0] flex-col gap-4 md:gap-5 items-start min-h-px min-w-0 relative">
-                            <p class="font-medium leading-[1.35] md:leading-[1.3] relative text-[#717680] text-base md:text-lg lg:text-[20px] tracking-[-0.4px] break-words">
-                                {exp.description}
-                            </p>
-                            <div class="flex flex-wrap gap-2 md:gap-3 items-start relative w-full min-w-0">
-                                {exp.technologies.map((tech) => {
-                                    const iconPath = getIconPath(tech);
-                                    
-                                    return (
-                                        <div class="bg-[#f6f6f6] border border-[#d5d7da] flex gap-2 items-center justify-center px-[14px] py-2 rounded-[64px] shrink-0">
-                                            <div class="h-[26.341px] relative shrink-0 w-[24px] flex items-center justify-center bg-transparent">
+                        <p class="font-medium leading-[1.3] text-[#a4a7ae] text-sm md:text-base">
+                            {exp.duration}
+                        </p>
+                    </div>
+
+                    <!-- Right Column: Role Badge, Description & Tech -->
+                    <div class="flex flex-col gap-4 items-start min-w-0">
+                        <span class="bg-[#f5f5f5] border border-[#d5d7da] inline-flex items-center justify-center px-3.5 py-1.5 rounded-full font-medium leading-[1.2] text-[#535862] text-sm md:text-base tracking-[-0.01em]">
+                            {exp.role}
+                        </span>
+
+                        <p class="font-normal leading-[1.6] text-[#535862] text-base md:text-lg break-words">
+                            {exp.description}
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 items-center w-full min-w-0">
+                            {exp.technologies.map((tech) => {
+                                const iconSrc = getIconSrc(tech);
+                                return (
+                                    <div class="bg-[#f6f6f6] border border-[#e5e7eb] flex gap-1.5 md:gap-2 items-center justify-center px-3 py-1.5 rounded-full shrink-0">
+                                        {iconSrc && (
+                                            <span class="size-4 md:size-5 shrink-0 flex items-center justify-center">
                                                 <img
-                                                    src={`/assets/icons/${iconPath}.svg`}
-                                                    alt={tech}
-                                                    width="24"
-                                                    height="26"
+                                                    src={iconSrc}
+                                                    alt=""
+                                                    aria-hidden="true"
+                                                    width="20"
+                                                    height="20"
                                                     loading="lazy"
+                                                    decoding="async"
                                                     class="w-full h-full object-contain block"
-                                                    style="display: block; background: transparent;"
                                                 />
-                                            </div>
-                                            <p class="font-medium leading-[1.2] relative shrink-0 text-[#717680] text-sm md:text-base lg:text-[18px] text-center tracking-[-0.36px]">
-                                                {tech}
-                                            </p>
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                        </div>
-                        
-                        <!-- Right Column: Role Badge -->
-                        <div class="bg-[#f5f5f5] border border-[#d5d7da] flex items-center justify-center px-3 md:px-[14px] py-1.5 md:py-2 rounded-[64px] max-w-full self-start lg:self-auto mt-1 lg:mt-0">
-                            <p class="font-medium leading-[1.2] relative shrink-0 text-[#717680] text-sm md:text-base text-center tracking-[-0.32px]">
-                                {exp.role}
-                            </p>
+                                            </span>
+                                        )}
+                                        <span class="font-medium leading-[1.2] text-[#535862] text-xs md:text-sm whitespace-nowrap">
+                                            {tech}
+                                        </span>
+                                    </div>
+                                );
+                            })}
                         </div>
                     </div>
-                    
-                    {index < experiences.length - 1 && (
-                        <div class="h-0 relative shrink-0 w-full border-t border-[#e9eaeb]"></div>
-                    )}
-                </>
+                </article>
             ))}
         </div>
     </div>

@@ -1,14 +1,99 @@
 ---
-import NavbarItem from "./NavbarItem";
+const navItems = [
+	{ href: "#home", id: "home", label: "Home" },
+	{ href: "#about", id: "about", label: "About" },
+	{ href: "#experience", id: "experience", label: "Experience" },
+	{ href: "#projects", id: "projects", label: "Projects" },
+	{ href: "#contact", id: "contact", label: "Contact" },
+];
 ---
 
-<div class="w-full flex justify-center overflow-hidden fixed top-3 md:top-6 z-50 px-2 sm:px-4" id="navbar">
-    <nav class="backdrop-blur-[4px] bg-white/80 max-w-full px-2 sm:px-4 md:px-6 lg:px-10 py-2 md:py-3 lg:py-4 rounded-[20px] md:rounded-[24px] shadow-sm overflow-x-auto">
-        <ul class="flex gap-0.5 md:gap-1 items-center min-w-max">
-            <NavbarItem client:load href="#home" label="Home" />
-            <NavbarItem client:load href="#about" label="About" />
-            <NavbarItem client:load href="#experience" label="Experience" />
-            <NavbarItem client:load href="#projects" label="Projects" />
-        </ul>
-    </nav>
-</div>
+<header class="w-full flex justify-center fixed top-3 md:top-5 z-50 px-3 pointer-events-none" id="navbar">
+	<nav
+		aria-label="Primary navigation"
+		class="pointer-events-auto backdrop-blur-md bg-white/85 border border-[#e9eaeb] max-w-full px-1.5 sm:px-2.5 md:px-3 py-1.5 md:py-2 rounded-full shadow-sm"
+	>
+		<ul class="flex gap-0.5 sm:gap-1 items-center">
+			{navItems.map((item, idx) => (
+				<li>
+					<a
+						href={item.href}
+						data-nav-target={item.id}
+						aria-current={idx === 0 ? "location" : undefined}
+						class={`block px-2.5 sm:px-3.5 md:px-4 py-1.5 md:py-2 rounded-full text-xs sm:text-sm md:text-base font-medium tracking-[-0.02em] leading-[1.2] whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e37125] ${
+							idx === 0
+								? "bg-[#0f0f0f] text-white"
+								: "text-[#0f0f0f] hover:bg-[#f5f5f5]"
+						}`}
+					>
+						{item.label}
+					</a>
+				</li>
+			))}
+		</ul>
+	</nav>
+</header>
+
+<script>
+	const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-nav-target]"));
+	const sections = links
+		.map((link) => {
+			const id = link.dataset.navTarget;
+			return id ? { id, link, el: document.getElementById(id) } : null;
+		})
+		.filter((item): item is { id: string; link: HTMLAnchorElement; el: HTMLElement } => Boolean(item?.el));
+
+	let activeId = sections[0]?.id ?? "";
+
+	const applyActive = (id: string) => {
+		if (!id || id === activeId) return;
+		activeId = id;
+		for (const item of sections) {
+			const isCurrent = item.id === id;
+			item.link.classList.toggle("bg-[#0f0f0f]", isCurrent);
+			item.link.classList.toggle("text-white", isCurrent);
+			item.link.classList.toggle("text-[#0f0f0f]", !isCurrent);
+			item.link.classList.toggle("hover:bg-[#f5f5f5]", !isCurrent);
+			if (isCurrent) {
+				item.link.setAttribute("aria-current", "location");
+			} else {
+				item.link.removeAttribute("aria-current");
+			}
+		}
+	};
+
+	const updateActiveSection = () => {
+		if (sections.length === 0) return;
+
+		const scrollBottom = window.scrollY + window.innerHeight;
+		const docHeight = document.documentElement.scrollHeight;
+		if (scrollBottom >= docHeight - 40) {
+			applyActive(sections[sections.length - 1].id);
+			return;
+		}
+
+		const offset = 140;
+		let current = sections[0].id;
+		for (const item of sections) {
+			const rect = item.el.getBoundingClientRect();
+			if (rect.top <= offset) {
+				current = item.id;
+			}
+		}
+		applyActive(current);
+	};
+
+	let ticking = false;
+	const onScroll = () => {
+		if (ticking) return;
+		ticking = true;
+		requestAnimationFrame(() => {
+			updateActiveSection();
+			ticking = false;
+		});
+	};
+
+	window.addEventListener("scroll", onScroll, { passive: true });
+	window.addEventListener("resize", onScroll, { passive: true });
+	updateActiveSection();
+</script>

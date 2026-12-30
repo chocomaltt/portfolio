@@ -3,11 +3,11 @@ import FacePhoto from "./FacePhoto.astro";
 import { photos } from "@/data/photos";
 ---
 
-<div class="carousel relative" role="group" aria-roledescription="carousel" aria-label="Photos of Reza" data-carousel>
+<div class="carousel relative grid" role="group" aria-roledescription="carousel" aria-label="Photos of Reza" data-carousel>
 	<div class="track flex overflow-x-auto overflow-y-hidden" data-track>
 		{photos.map((photo, i) => (
 			<div
-				class="slide w-full shrink-0"
+				class="slide grid w-full shrink-0"
 				role="group"
 				aria-roledescription="slide"
 				aria-label={`${i + 1} of ${photos.length}`}
@@ -35,7 +35,10 @@ import { photos } from "@/data/photos";
 </div>
 
 <style>
+	/* The room above the hair, where the backdrop fades out, sits outside the layout. */
 	.track {
+		margin-top: calc(var(--headroom) * -1);
+		padding-top: var(--headroom);
 		scroll-snap-type: x mandatory;
 		overscroll-behavior-x: contain;
 		scrollbar-width: none;

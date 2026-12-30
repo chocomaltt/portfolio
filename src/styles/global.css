@@ -25,7 +25,7 @@
     html {
         font-family: var(--font-sans);
         scroll-behavior: smooth;
-        scroll-padding-top: 5.5rem;
+        scroll-padding-top: 4rem;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
     }
@@ -67,6 +67,33 @@
         line-height: 1.12;
         letter-spacing: -0.03em;
         color: var(--color-ink);
+    }
+
+    /*
+     * The words that matter in a heading, in orange. This is the brightest
+     * orange that stays readable (3:1 for large text) on white, lilac and mist.
+     */
+    .mark {
+        color: #cf5009;
+    }
+
+    .mark.on-dark {
+        color: #f58a43;
+    }
+
+    /* Opens each section: a hairline that starts with a short orange bar. */
+    .divider {
+        --line: rgb(24 32 82 / 0.16);
+        height: 4px;
+        margin-bottom: 2.25rem;
+        border: 0;
+        background:
+            linear-gradient(var(--color-ember), var(--color-ember)) left center / 4rem 4px no-repeat,
+            linear-gradient(var(--line), var(--line)) left center / 100% 2px no-repeat;
+    }
+
+    .divider.on-dark {
+        --line: rgb(255 255 255 / 0.24);
     }
 
     .link {

@@ -54,9 +54,21 @@ assert(
   'FaceCount should say the rebuilt model was quantized to TFLite for the VPS',
 );
 assert(
-  /min-height:\s*min\(100svh/.test(home) && /--photo:\s*min\([^;]*100svh/.test(home),
-  'On short laptop screens the hero and its photo must shrink to fit the window height',
+  /min-height:\s*min\(100svh/.test(home),
+  'On short laptop screens the hero must shrink to fit the window height',
 );
+const chat = read('src/components/ChatSketch.astro');
+assert(
+  ['typing', 'sent', 'answering', 'replied', 'empty'].every((stage) => chat.includes(`dataset.stage = "${stage}"`)),
+  'The DoTalk chat should loop: user types, message sent, bot types, bot replies, start again',
+);
+assert(
+  chat.includes('prefers-reduced-motion') && chat.includes('data-chat-toggle'),
+  'The DoTalk chat needs a pause button and should stay still for reduced motion',
+);
+for (const [name, source] of Object.entries({ projectSection, story, working, experience, footer })) {
+  assert(source.includes('class="divider'), `${name} should open with a divider`);
+}
 for (const outdated of ['0.55%', '0.36', '98%', '90%', 'PyGUI']) {
   assert(!allCopy.includes(outdated), `Outdated figure or name should not come back: ${outdated}`);
 }
@@ -99,6 +111,10 @@ assert(
 const photos = read('src/data/photos.ts');
 const driveLinks = photos.match(/https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/view/g) ?? [];
 assert(driveLinks.length >= 2, 'The portrait carousel should list at least two Drive photos');
+assert(
+  (photos.match(/hair: [\d.]+,/g) ?? []).length === driveLinks.length,
+  'Every photo needs its hair position, which lines the head up with the headline',
+);
 assert(
   photos.includes('lh3.googleusercontent.com') && read('astro.config.mjs').includes('lh3.googleusercontent.com'),
   'Astro should be allowed to fetch the Drive photos at build time',

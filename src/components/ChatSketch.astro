@@ -1,12 +1,247 @@
 ---
-/* Illustration of the DoTalk conversation. It shows no real user messages. */
+/*
+ * Illustration of the DoTalk conversation. It shows no real user messages.
+ * The loop: the user types, sends, the bot types, the bot replies, start again.
+ * Without JavaScript or with reduced motion, the finished conversation is shown.
+ */
+const question = "How do I apply for an internship?";
+const reply = "Happy to help! Which role interests you?";
 ---
 
-<div class="flex h-full w-full flex-col justify-center gap-3 text-[0.9375rem] font-medium" aria-hidden="true">
-	<p class="self-start rounded-3xl rounded-bl-md bg-white px-5 py-3.5">Hi! How do I apply for an internship?</p>
-	<p class="flex gap-1.5 self-end rounded-3xl rounded-br-md bg-ink px-5 py-5">
-		<span class="size-2 rounded-full bg-white/90"></span>
-		<span class="size-2 rounded-full bg-white/60"></span>
-		<span class="size-2 rounded-full bg-white/35"></span>
-	</p>
+<div class="chat relative h-full w-full py-3.5 text-sm font-medium leading-[1.35] sm:py-4" data-chat data-stage="replied">
+	<div class="flex h-full flex-col justify-end gap-2" aria-hidden="true">
+		<p class="bubble user self-end rounded-br-md bg-ink text-white">{question}</p>
+		<div class="grid justify-items-start">
+			<p class="bubble bot rounded-bl-md bg-white">{reply}</p>
+			<p class="bubble dots flex items-center gap-1.5 rounded-bl-md bg-white">
+				<span class="dot"></span><span class="dot"></span><span class="dot"></span>
+			</p>
+		</div>
+		<div class="field mt-1 flex items-center gap-2 rounded-full bg-white/65 py-1 pr-1 pl-4">
+			<p class="draft min-w-0 flex-1 overflow-hidden whitespace-nowrap"><span data-draft></span></p>
+			<span class="send grid size-7 shrink-0 place-items-center rounded-full">
+				<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M8 13V3.5M3.75 7.5 8 3.25l4.25 4.25"></path>
+				</svg>
+			</span>
+		</div>
+	</div>
+	<button type="button" class="toggle absolute grid size-8 cursor-pointer place-items-center rounded-full text-ink" aria-label="Pause the chat animation" data-chat-toggle hidden>
+		<svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
+			<path class="pause" d="M4 2.5h2.75v11H4zM9.25 2.5H12v11H9.25z"></path>
+			<path class="play" d="M4.5 2.2v11.6L13.5 8z"></path>
+		</svg>
+	</button>
 </div>
+
+<style>
+	.bubble {
+		max-width: 88%;
+		padding: 0.5rem 0.875rem;
+		border-top-left-radius: 1.25rem;
+		border-top-right-radius: 1.25rem;
+		opacity: 0;
+		transition: opacity 250ms;
+	}
+
+	.user {
+		border-bottom-left-radius: 1.25rem;
+	}
+
+	.bot,
+	.dots {
+		grid-area: 1 / 1;
+		border-bottom-right-radius: 1.25rem;
+	}
+
+	.dots {
+		height: 2.25rem;
+	}
+
+	/* A message rises out of the text field; the reply grows out of the dots. */
+	[data-stage="sent"] .user,
+	[data-stage="answering"] .user,
+	[data-stage="replied"] .user,
+	[data-stage="answering"] .dots,
+	[data-stage="replied"] .bot {
+		opacity: 1;
+	}
+
+	[data-stage="answering"] .dots,
+	[data-stage="replied"] .dots {
+		transition: none;
+	}
+
+	[data-stage="sent"] .user {
+		animation: send 380ms cubic-bezier(0.2, 0.9, 0.25, 1);
+	}
+
+	[data-stage="answering"] .dots,
+	[data-running][data-stage="replied"] .bot {
+		transform-origin: 0 100%;
+		animation: pop 300ms cubic-bezier(0.2, 0.9, 0.25, 1);
+	}
+
+	.dot {
+		width: 0.4375rem;
+		height: 0.4375rem;
+		border-radius: 999px;
+		background: var(--color-ink);
+		opacity: 0.3;
+	}
+
+	[data-stage="answering"] .dot {
+		animation: think 1.1s ease-in-out var(--delay, 0ms) infinite;
+	}
+
+	.dot:nth-child(2) { --delay: 160ms; }
+	.dot:nth-child(3) { --delay: 320ms; }
+
+	/* The caret blinks in an empty field and holds still while letters arrive. */
+	.draft::after {
+		content: "";
+		display: inline-block;
+		width: 2px;
+		height: 1.1em;
+		margin-left: 1px;
+		vertical-align: -0.2em;
+		background: var(--color-ink);
+		animation: blink 1.1s steps(1) infinite;
+	}
+
+	[data-stage="typing"] .draft::after {
+		animation: none;
+	}
+
+	.send {
+		background: rgb(24 32 82 / 0.14);
+		color: var(--color-ink);
+		transition: background-color 200ms, transform 200ms;
+	}
+
+	[data-stage="typing"] .send {
+		background: var(--color-ember);
+	}
+
+	[data-stage="sent"] .send {
+		animation: press 260ms ease-out;
+	}
+
+	.toggle {
+		top: 0.5rem;
+		left: -0.75rem;
+		opacity: 0.55;
+		transition: opacity 150ms;
+	}
+
+	.toggle[hidden] {
+		display: none;
+	}
+
+	.toggle:hover,
+	.toggle:focus-visible {
+		opacity: 1;
+	}
+
+	.chat:not([data-paused]) .play,
+	.chat[data-paused] .pause {
+		display: none;
+	}
+
+	.chat[data-paused] .dot,
+	.chat[data-paused] .draft::after {
+		animation-play-state: paused;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.chat:not([data-running]) .draft::after {
+			animation: none;
+		}
+	}
+
+	@keyframes send {
+		from { opacity: 0; transform: translateY(3.5rem); }
+	}
+
+	@keyframes pop {
+		from { opacity: 0; transform: scale(0.8); }
+	}
+
+	@keyframes think {
+		0%, 60%, 100% { opacity: 0.3; transform: none; }
+		30% { opacity: 1; transform: translateY(-3px); }
+	}
+
+	@keyframes blink {
+		50% { opacity: 0; }
+	}
+
+	@keyframes press {
+		40% { transform: scale(0.82); }
+	}
+</style>
+
+<script>
+	const sleep = (ms: number) => new Promise<void>((done) => window.setTimeout(done, ms));
+
+	for (const chat of document.querySelectorAll<HTMLElement>("[data-chat]")) {
+		const draft = chat.querySelector<HTMLElement>("[data-draft]")!;
+		const toggle = chat.querySelector<HTMLButtonElement>("[data-chat-toggle]")!;
+		const question = chat.querySelector(".user")!.textContent!;
+		let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		let onScreen = false;
+		let resume = () => {};
+
+		const update = () => {
+			chat.toggleAttribute("data-paused", paused);
+			toggle.setAttribute("aria-label", paused ? "Play the chat animation" : "Pause the chat animation");
+			if (!paused && onScreen) resume();
+		};
+
+		/** Waits, then holds for as long as the chat is paused or out of view. */
+		const wait = async (ms: number) => {
+			await sleep(ms);
+			while (paused || !onScreen) await new Promise<void>((done) => (resume = done));
+		};
+
+		const write = (text: string) => {
+			draft.textContent = text;
+			draft.parentElement!.scrollLeft = draft.parentElement!.scrollWidth;
+		};
+
+		const play = async () => {
+			await wait(0);
+			chat.toggleAttribute("data-running", true);
+			while (true) {
+				chat.dataset.stage = "empty";
+				await wait(1100);
+				chat.dataset.stage = "typing";
+				for (let i = 1; i <= question.length; i++) {
+					write(question.slice(0, i));
+					await wait(question[i - 1] === " " ? 90 : 35 + Math.random() * 45);
+				}
+				await wait(450);
+				write("");
+				chat.dataset.stage = "sent";
+				await wait(900);
+				chat.dataset.stage = "answering";
+				await wait(2000);
+				chat.dataset.stage = "replied";
+				await wait(3800);
+			}
+		};
+
+		toggle.addEventListener("click", () => {
+			paused = !paused;
+			update();
+		});
+		new IntersectionObserver(([entry]) => {
+			onScreen = entry.isIntersecting;
+			update();
+		}, { threshold: 0.4 }).observe(chat);
+
+		toggle.hidden = false;
+		update();
+		play();
+	}
+</script>

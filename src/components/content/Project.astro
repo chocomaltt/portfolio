@@ -27,15 +27,16 @@ const sources = ({ data }: Project) =>
 	].filter((link) => link.href);
 ---
 
-<section class="py-20 md:py-28" id="projects">
-	<div class="wrap flex flex-col gap-10 md:gap-14">
-		<h2 class="section-title max-w-[18ch]">Things I’ve built</h2>
+<section class="pt-14 pb-20 md:pt-16 md:pb-24" id="projects">
+	<div class="wrap"><hr class="divider" /></div>
+	<div class="wrap flex flex-col gap-8 md:gap-10">
+		<h2 class="section-title max-w-[18ch]">Things I’ve <span class="mark">built</span></h2>
 
-		<div class="grid gap-5 md:gap-6 lg:grid-cols-12">
-			<ProjectCard project={faceCount} tone="periwinkle" layout="wide" class="lg:col-span-12">
+		<div class="grid gap-4 md:gap-5 lg:grid-cols-12">
+			<ProjectCard project={faceCount} tone="periwinkle" layout="feature" class="lg:col-span-12">
 				{/* The panel continues the flat blue at the top edge of the artwork. */}
 				<div class="absolute inset-0 bg-[#618df9]"></div>
-				<img src={faceCount.data.image!} alt="Three phone screens from the FaceCount app: event details, a list of events and a welcome form" width="1400" height="788" loading="lazy" decoding="async" class="absolute bottom-0 left-1/2 w-[125%] max-w-none -translate-x-1/2" />
+				<img src={faceCount.data.image!} alt="Three phone screens from the FaceCount app: event details, a list of events and a welcome form" width="1400" height="788" loading="lazy" decoding="async" class="absolute top-0 left-1/2 w-[125%] max-w-none -translate-x-1/2 sm:-mt-[6%] sm:w-full lg:top-auto lg:bottom-0 lg:mt-0 lg:w-[138%]" />
 				<div class="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-periwinkle to-transparent mix-blend-multiply"></div>
 			</ProjectCard>
 
@@ -44,14 +45,14 @@ const sources = ({ data }: Project) =>
 			</ProjectCard>
 
 			<ProjectCard project={doTalk} tone="peach" class="lg:col-span-5">
-				<div class="absolute inset-0 px-6 pt-6 sm:px-9"><ChatSketch /></div>
+				<div class="px-5 sm:absolute sm:inset-0 sm:px-6"><ChatSketch /></div>
 			</ProjectCard>
 
-			<ProjectCard project={f1} tone="lilac" class="lg:col-span-5">
-				<img src={f1.data.image!} alt="Track map of the Hungaroring, colored by which driver was faster in each part of the lap" width="795" height="813" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-contain pt-5 mix-blend-multiply" />
+			<ProjectCard project={f1} tone="lilac" layout="wide" class="lg:col-span-7">
+				<img src={f1.data.image!} alt="Track map of the Hungaroring, colored by which driver was faster in each part of the lap" width="795" height="813" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-contain p-3 mix-blend-multiply sm:p-4" />
 			</ProjectCard>
 
-			<ProjectCard project={bikinKonten} tone="periwinkle" class="lg:col-span-7">
+			<ProjectCard project={bikinKonten} tone="periwinkle" class="lg:col-span-5">
 				<img src={bikinKonten.data.image!} alt="BikinKonten’s editor, with a generated video of a boy in school uniform" width="1400" height="788" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover object-left-top" />
 			</ProjectCard>
 		</div>

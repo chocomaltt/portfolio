@@ -4,11 +4,11 @@ import cvFile from "../../assets/CV_Reza Arya Wijaya.pdf";
 ---
 
 <section class="dawn relative overflow-hidden pt-16" id="home">
-	<div class="hero wrap grid items-end lg:grid-cols-[1.08fr_1fr] lg:gap-6">
-		<div class="copy flex flex-col items-start gap-7 pt-10 lg:self-center">
+	<div class="hero wrap grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:gap-x-6">
+		<div class="copy relative z-1 flex flex-col items-start gap-7 pt-10 lg:pt-0">
 			<h1 class="font-bold leading-[1.06] tracking-[-0.04em]">
 				<span class="block">Hi, I’m Reza.</span>
-				I learn fast and build AI you can try yourself.
+				I <span class="mark">learn fast</span> and <span class="mark">build AI</span> you can try yourself.
 			</h1>
 			<p class="max-w-[34rem] text-lg leading-[1.65] text-ink-soft">
 				I’m an AI and machine learning engineer in Indonesia. I’ve built an Instagram agent that
@@ -22,7 +22,7 @@ import cvFile from "../../assets/CV_Reza Arya Wijaya.pdf";
 			</div>
 			<p class="text-ink-soft">Open to remote roles, working from UTC+7.</p>
 		</div>
-		<div class="photo mx-auto -mt-6 w-full max-w-[560px] lg:mt-0 lg:max-w-none">
+		<div class="photo grid justify-self-center">
 			<Portrait />
 		</div>
 	</div>
@@ -36,9 +36,20 @@ import cvFile from "../../assets/CV_Reza Arya Wijaya.pdf";
 			linear-gradient(to bottom, var(--color-mist), #dcd7df 55%, #d6ced3);
 	}
 
+	.hero {
+		--h1: clamp(2.375rem, 1.4rem + 4.2vw, 4.25rem);
+	}
+
 	h1 {
-		--size: clamp(2.375rem, 1.4rem + 4.2vw, 4.25rem);
-		font-size: var(--size);
+		font-size: var(--h1);
+	}
+
+	/* The photo box starts at the top of the hair (see FacePhoto). */
+	.photo {
+		--headroom: 3rem;
+		width: min(100% + 2.5rem, 40rem);
+		aspect-ratio: 1.26;
+		margin-top: 2.5rem;
 	}
 
 	/*
@@ -48,23 +59,28 @@ import cvFile from "../../assets/CV_Reza Arya Wijaya.pdf";
 	 */
 	@media (min-width: 64rem) {
 		.hero {
+			--h1: clamp(2.375rem, 8.6svh, min(1.4rem + 4.2vw, 4.25rem));
+			grid-template-rows: minmax(1rem, 1fr) auto minmax(1rem, 1fr);
 			min-height: min(100svh - 4rem, 45.5rem);
 		}
 
 		.copy {
+			grid-area: 2 / 1;
 			gap: clamp(1.125rem, 3.6svh, 1.75rem);
-			padding-block: 1rem;
 		}
 
-		h1 {
-			font-size: clamp(2.375rem, 8.6svh, var(--size));
-		}
-
-		/* The photo runs a little wider than its column, unless height is short. */
+		/*
+		 * The photo starts on the headline's row and runs to the bottom of the hero,
+		 * so the head lines up with "Hi, I'm Reza." The margin is the gap between the
+		 * top of that row and the top of its capital letters. The extra width lets the
+		 * backdrop fade out beside the shoulders instead of over them.
+		 */
 		.photo {
-			--photo: min(118%, max(24rem, 100svh - 4rem));
-			width: var(--photo);
-			margin-left: calc((100% - var(--photo)) / 2);
+			--headroom: 5rem;
+			grid-area: 2 / 2 / 4;
+			aspect-ratio: auto;
+			width: calc(100% + 20rem);
+			margin-top: calc(var(--h1) * 0.19);
 		}
 	}
 </style>

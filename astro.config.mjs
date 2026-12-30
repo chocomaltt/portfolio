@@ -11,6 +11,9 @@ export default defineConfig({
       plugins: [tailwindcss()]
 	},
 
+  server: {
+    allowedHosts: ['.ngrok-free.app']
+  },
   // Portrait photos live on Google Drive and are copied into the build (see src/data/photos.ts).
   image: {
       domains: ['lh3.googleusercontent.com']

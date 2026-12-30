@@ -1,32 +1,89 @@
 ---
-/* Illustration only: generated waves in the style of an EEG recording, one channel picked out. */
+/*
+ * Illustration only: generated waves in the style of an EEG recording, one channel picked out.
+ * Every wave fits a whole number of cycles into WIDTH, so the drawing repeats and can scroll forever.
+ */
 const WIDTH = 720;
 const CHANNELS = 7;
 const PICKED = 3;
 
 const trace = (channel: number) => {
 	const base = 34 + channel * 38;
+	const wave = (cycles: number, phase: number) => (x: number) => Math.sin((x / WIDTH) * cycles * 2 * Math.PI + phase);
+	const swell = wave(1 + (channel % 2), channel * 2.3);
+	const slow = wave(7, channel * 3.6);
+	const middle = wave(16, channel * 9);
+	const fast = wave(31, channel * 18.8);
 	const points: string[] = [];
-	for (let x = 0; x <= WIDTH; x += 4) {
-		const t = x / 34 + channel * 1.7;
-		const envelope = 0.55 + 0.45 * Math.sin(x / 97 + channel * 2.3);
-		const y =
-			base +
-			envelope * (9 * Math.sin(t * 2.1) + 6 * Math.sin(t * 4.7 + channel) + 4 * Math.sin(t * 9.3 + channel * 3));
+	for (let x = 0; x <= WIDTH * 2; x += 4) {
+		const y = base + (0.55 + 0.45 * swell(x)) * (9 * slow(x) + 6 * middle(x) + 4 * fast(x));
 		points.push(`${x} ${y.toFixed(1)}`);
 	}
 	return `M${points.join("L")}`;
 };
 ---
 
-<svg viewBox={`0 0 ${WIDTH} 300`} preserveAspectRatio="xMidYMid slice" class="h-full w-full" aria-hidden="true" fill="none">
-	{Array.from({ length: CHANNELS }, (_, i) => (
-		<path
-			d={trace(i)}
-			stroke={i === PICKED ? "var(--color-ember)" : "#fff"}
-			stroke-opacity={i === PICKED ? 1 : 0.28}
-			stroke-width={i === PICKED ? 3 : 1.75}
-			stroke-linejoin="round"
-		/>
-	))}
-</svg>
+<div class="eeg relative h-full w-full" data-eeg>
+	<svg viewBox={`0 0 ${WIDTH} 300`} preserveAspectRatio="xMidYMid slice" class="absolute inset-0 h-full w-full" aria-hidden="true" fill="none">
+		<g class="signal" style={`--width:${WIDTH}px`}>
+			{Array.from({ length: CHANNELS }, (_, i) => (
+				<path
+					d={trace(i)}
+					stroke={i === PICKED ? "var(--color-ember)" : "#fff"}
+					stroke-opacity={i === PICKED ? 1 : 0.28}
+					stroke-width={i === PICKED ? 3 : 1.75}
+					stroke-linejoin="round"
+				/>
+			))}
+		</g>
+	</svg>
+	<button type="button" class="toggle absolute top-2 left-3 grid size-8 cursor-pointer place-items-center rounded-full bg-ink text-white" aria-label="Pause the brainwave animation" data-eeg-toggle hidden>
+		<svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
+			<path class="pause" d="M4 2.5h2.75v11H4zM9.25 2.5H12v11H9.25z"></path>
+			<path class="play" d="M4.5 2.2v11.6L13.5 8z"></path>
+		</svg>
+	</button>
+</div>
+
+<style>
+	.signal {
+		animation: scroll 24s linear infinite;
+	}
+
+	.eeg[data-paused] .signal {
+		animation-play-state: paused;
+	}
+
+	/* Without JavaScript there is no pause button, so reduced motion stops the signal here. */
+	@media (prefers-reduced-motion: reduce) {
+		.eeg:not([data-ready]) .signal {
+			animation: none;
+		}
+	}
+
+	.toggle[hidden],
+	.eeg:not([data-paused]) .play,
+	.eeg[data-paused] .pause {
+		display: none;
+	}
+
+	@keyframes scroll {
+		to { transform: translateX(calc(var(--width) * -1)); }
+	}
+</style>
+
+<script>
+	for (const eeg of document.querySelectorAll<HTMLElement>("[data-eeg]")) {
+		const toggle = eeg.querySelector<HTMLButtonElement>("[data-eeg-toggle]")!;
+
+		const setPaused = (paused: boolean) => {
+			eeg.toggleAttribute("data-paused", paused);
+			toggle.setAttribute("aria-label", paused ? "Play the brainwave animation" : "Pause the brainwave animation");
+		};
+
+		toggle.addEventListener("click", () => setPaused(!eeg.hasAttribute("data-paused")));
+		setPaused(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+		eeg.toggleAttribute("data-ready", true);
+		toggle.hidden = false;
+	}
+</script>

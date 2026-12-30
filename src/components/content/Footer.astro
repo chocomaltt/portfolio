@@ -4,41 +4,44 @@ import cvFile from "../../assets/CV_Reza Arya Wijaya.pdf";
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="dusk text-white" id="contact">
-	<div class="wrap flex flex-col items-start gap-8 pt-24 pb-40 md:pt-32 md:pb-56">
+<footer class="dusk text-ink" id="contact">
+	<div class="wrap pt-14 md:pt-16"><hr class="divider on-dark" /></div>
+	<div class="wrap flex flex-col items-start gap-8 pt-4 pb-40 md:pb-56">
 		<h2 class="text-[clamp(2.25rem,1.4rem+3.6vw,4rem)] font-bold leading-[1.08] tracking-[-0.04em]">
-			What should I learn next?
+			What should I <span class="mark on-dark">learn next</span>?
 		</h2>
-		<p class="max-w-[34rem] text-lg leading-[1.65] text-[#d5daf6]">
+		<p class="max-w-[34rem] text-lg leading-[1.65] text-ink">
 			Tell me what your team is building. I’m open to remote AI and machine learning roles, and I
 			work from Indonesia (UTC+7).
 		</p>
 		<a class="button cta" href="mailto:wijayarezaarya@gmail.com">Email wijayarezaarya@gmail.com</a>
 		<ul class="flex flex-wrap gap-x-8 gap-y-3">
-			<li><a class="link light" href="https://www.linkedin.com/in/rezaaryawijaya/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-			<li><a class="link light" href="https://github.com/chocomaltt" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-			<li><a class="link light" href={cvFile} download="CV_Reza_Arya_Wijaya.pdf">Download my CV</a></li>
+			<li><a class="link text-ink" href="https://www.linkedin.com/in/rezaaryawijaya/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+			<li><a class="link text-ink" href="https://github.com/chocomaltt" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+			<li><a class="link text-ink" href={cvFile} download="CV_Reza_Arya_Wijaya.pdf">Download my CV</a></li>
 		</ul>
 	</div>
-	<p class="wrap pb-6 text-sm font-medium text-ink">© {currentYear} Reza Arya Wijaya</p>
+	<p class="wrap pb-6 text-sm font-medium light">© {currentYear} Reza Arya Wijaya</p>
 </footer>
 
 <style>
-	/* The hero opens at dawn; the page closes at dusk with the same two hues. */
+	/*
+	 * Ink, white text and the hero's soft orange. The hero glows from the bottom left,
+	 * the footer from the bottom right, which keeps the text on plain ink.
+	 */
 	.dusk {
-		background: linear-gradient(to bottom, var(--color-ink) 0%, var(--color-ink) 48%, #433a78 66%, #a65f86 81%, #f0955c 94%, #ffc79e 100%);
+		background:
+			radial-gradient(58% 80% at 4% 108%, #ffc08f 0%, rgb(255 192 143 / 0) 72%),
+			radial-gradient(45% 60% at 0% 0%, #c9d4ff 0%, rgb(201 212 255 / 0) 72%),
+			linear-gradient(to bottom, var(--color-mist), #dcd7df 55%, #d6ced3);
 	}
 
 	.cta {
-		background: var(--color-ember);
-		color: var(--color-ink);
+		background: var(--color-ink);
+		color: var(--color-white);
 	}
 
 	.cta:hover {
 		background: #f58a43;
-	}
-
-	.light {
-		color: #fff;
 	}
 </style>

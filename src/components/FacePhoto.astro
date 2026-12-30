@@ -8,54 +8,74 @@ interface Props {
 }
 
 const { photo, priority = false } = Astro.props;
-const { box, image } = photo;
+const { face } = photo;
 ---
 
-<div class="relative aspect-square w-full">
-	<div class="frame absolute inset-0 overflow-hidden">
+<div class="shot relative w-full" style={`--hair:${photo.hair};--center:${photo.center}`}>
+	<div class="frame absolute bottom-0 overflow-hidden">
 		<Image
 			src={photo.src}
 			alt={photo.alt}
 			width={1280}
 			height={1280}
 			widths={[480, 720, 960, 1280]}
-			sizes="(max-width: 1024px) 100vw, 740px"
+			sizes="(max-width: 1024px) 120vw, 880px"
 			format="webp"
 			loading={priority ? "eager" : "lazy"}
 			fetchpriority={priority ? "high" : "auto"}
 			decoding="async"
 			draggable="false"
-			class="absolute bottom-0 max-w-none"
-			style={`left:${image.left}%;width:${image.size}%;height:${image.size}%`}
+			class="sheet"
 		/>
 	</div>
-	<div
-		class="box absolute"
-		style={`left:${box.left}%;top:${box.top}%;width:${box.width}%;height:${box.height}%`}
-		aria-hidden="true"
-	>
-		<span class="corner tl"></span>
-		<span class="corner tr"></span>
-		<span class="corner bl"></span>
-		<span class="corner br"></span>
+	<div class="sheet pointer-events-none" aria-hidden="true">
+		<div class="box absolute" style={`left:${face.left}%;top:${face.top}%;width:${face.width}%;height:${face.height}%`}>
+			<span class="corner tl"></span>
+			<span class="corner tr"></span>
+			<span class="corner bl"></span>
+			<span class="corner br"></span>
+		</div>
+		<p
+			class="found absolute ml-3 whitespace-nowrap rounded-lg bg-ember px-2 py-1 text-xs font-semibold text-ink sm:px-2.5 sm:text-sm"
+			style={`left:${face.left + face.width}%;top:${face.top}%`}
+		>
+			{photo.label}
+		</p>
 	</div>
-	<p
-		class="found absolute whitespace-nowrap rounded-lg bg-ember px-2 py-1 text-xs font-semibold text-ink sm:px-2.5 sm:text-sm"
-		style={`left:${box.left + box.width + 2.5}%;top:${box.top}%`}
-		aria-hidden="true"
-	>
-		{photo.label}
-	</p>
 </div>
 
 <style>
-	/* The photo has no frame. Its own backdrop fades into the hero gradient. */
+	/*
+	 * The slide runs from the top of the hair to the bottom of the hero, whatever
+	 * the photo. Each photo is scaled so its own hair and bottom edge land there.
+	 */
+	.shot {
+		--size: calc(100cqh / (1 - var(--hair) / 100));
+		container-type: size;
+	}
+
+	.sheet {
+		position: absolute;
+		bottom: 0;
+		left: 50%;
+		width: var(--size);
+		max-width: none;
+		aspect-ratio: 1;
+		transform: translateX(calc(var(--center) * -1%));
+	}
+
+	/*
+	 * The photo has no border. Its own backdrop fades into the hero gradient, so the
+	 * fading area never reaches past the photo's nearest side.
+	 */
 	.frame {
-		-webkit-mask-image: linear-gradient(to right, transparent, #000 11%, #000 89%, transparent),
-			linear-gradient(to bottom, transparent, #000 14%);
+		top: calc(var(--headroom) * -1);
+		inset-inline: max(0px, 50cqw - var(--size) * min(var(--center), 100 - var(--center)) / 100);
+		-webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
+			linear-gradient(to bottom, transparent, #000 var(--headroom));
 		-webkit-mask-composite: source-in;
-		mask-image: linear-gradient(to right, transparent, #000 11%, #000 89%, transparent),
-			linear-gradient(to bottom, transparent, #000 14%);
+		mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
+			linear-gradient(to bottom, transparent, #000 var(--headroom));
 		mask-composite: intersect;
 	}
 

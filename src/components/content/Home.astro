@@ -4,9 +4,9 @@ import cvFile from "../../assets/CV_Reza Arya Wijaya.pdf";
 ---
 
 <section class="dawn relative overflow-hidden pt-16" id="home">
-	<div class="wrap grid items-end lg:grid-cols-[1.08fr_1fr] lg:gap-6">
-		<div class="flex flex-col items-start gap-7 pt-10 lg:self-center lg:py-20">
-			<h1 class="text-[clamp(2.375rem,1.4rem+4.2vw,4.25rem)] font-bold leading-[1.06] tracking-[-0.04em]">
+	<div class="hero wrap grid items-end lg:grid-cols-[1.08fr_1fr] lg:gap-6">
+		<div class="copy flex flex-col items-start gap-7 pt-10 lg:self-center">
+			<h1 class="font-bold leading-[1.06] tracking-[-0.04em]">
 				<span class="block">Hi, I’m Reza.</span>
 				I learn fast and build AI you can try yourself.
 			</h1>
@@ -22,7 +22,7 @@ import cvFile from "../../assets/CV_Reza Arya Wijaya.pdf";
 			</div>
 			<p class="text-ink-soft">Open to remote roles, working from UTC+7.</p>
 		</div>
-		<div class="mx-auto -mt-6 w-full max-w-[560px] lg:mt-0 lg:-ml-[9%] lg:w-[118%] lg:max-w-none">
+		<div class="photo mx-auto -mt-6 w-full max-w-[560px] lg:mt-0 lg:max-w-none">
 			<Portrait />
 		</div>
 	</div>
@@ -34,5 +34,37 @@ import cvFile from "../../assets/CV_Reza Arya Wijaya.pdf";
 			radial-gradient(58% 80% at 4% 108%, #ffc08f 0%, rgb(255 192 143 / 0) 72%),
 			radial-gradient(45% 60% at 0% 0%, #c9d4ff 0%, rgb(201 212 255 / 0) 72%),
 			linear-gradient(to bottom, var(--color-mist), #dcd7df 55%, #d6ced3);
+	}
+
+	h1 {
+		--size: clamp(2.375rem, 1.4rem + 4.2vw, 4.25rem);
+		font-size: var(--size);
+	}
+
+	/*
+	 * Side by side, the hero fits the window height, so a short laptop screen
+	 * (a 14-inch at 150% scaling leaves about 585px) still shows the buttons
+	 * and the whole photo. The 4rem is the navigation bar.
+	 */
+	@media (min-width: 64rem) {
+		.hero {
+			min-height: min(100svh - 4rem, 45.5rem);
+		}
+
+		.copy {
+			gap: clamp(1.125rem, 3.6svh, 1.75rem);
+			padding-block: 1rem;
+		}
+
+		h1 {
+			font-size: clamp(2.375rem, 8.6svh, var(--size));
+		}
+
+		/* The photo runs a little wider than its column, unless height is short. */
+		.photo {
+			--photo: min(118%, max(24rem, 100svh - 4rem));
+			width: var(--photo);
+			margin-left: calc((100% - var(--photo)) / 2);
+		}
 	}
 </style>

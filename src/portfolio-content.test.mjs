@@ -53,6 +53,10 @@ assert(
   story.includes('TFLite') && projects.FaceCount.includes('quantized it to TFLite'),
   'FaceCount should say the rebuilt model was quantized to TFLite for the VPS',
 );
+assert(
+  /min-height:\s*min\(100svh/.test(home) && /--photo:\s*min\([^;]*100svh/.test(home),
+  'On short laptop screens the hero and its photo must shrink to fit the window height',
+);
 for (const outdated of ['0.55%', '0.36', '98%', '90%', 'PyGUI']) {
   assert(!allCopy.includes(outdated), `Outdated figure or name should not come back: ${outdated}`);
 }

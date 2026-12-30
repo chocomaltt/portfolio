@@ -1,31 +1,21 @@
 ---
 const navItems = [
-	{ href: "#home", id: "home", label: "Home" },
-	{ href: "#about", id: "about", label: "About" },
-	{ href: "#experience", id: "experience", label: "Experience" },
-	{ href: "#projects", id: "projects", label: "Projects" },
-	{ href: "#contact", id: "contact", label: "Contact" },
+	{ id: "projects", label: "Projects" },
+	{ id: "about", label: "Story", desktopOnly: true },
+	{ id: "experience", label: "Experience" },
+	{ id: "contact", label: "Contact" },
 ];
 ---
 
-<header class="w-full flex justify-center fixed top-3 md:top-5 z-50 px-3 pointer-events-none" id="navbar">
-	<nav
-		aria-label="Primary navigation"
-		class="pointer-events-auto backdrop-blur-md bg-white/85 border border-[#e9eaeb] max-w-full px-1.5 sm:px-2.5 md:px-3 py-1.5 md:py-2 rounded-full shadow-sm"
-	>
-		<ul class="flex gap-0.5 sm:gap-1 items-center">
-			{navItems.map((item, idx) => (
-				<li>
-					<a
-						href={item.href}
-						data-nav-target={item.id}
-						aria-current={idx === 0 ? "location" : undefined}
-						class={`block px-2.5 sm:px-3.5 md:px-4 py-1.5 md:py-2 rounded-full text-xs sm:text-sm md:text-base font-medium tracking-[-0.02em] leading-[1.2] whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e37125] ${
-							idx === 0
-								? "bg-[#0f0f0f] text-white"
-								: "text-[#0f0f0f] hover:bg-[#f5f5f5]"
-						}`}
-					>
+<header class="fixed inset-x-0 top-0 z-50" id="site-header">
+	<nav aria-label="Primary navigation" class="wrap flex h-16 items-center justify-between gap-4">
+		<a href="#home" class="font-bold tracking-[-0.02em] whitespace-nowrap">
+			Reza<span class="hidden sm:inline"> Arya Wijaya</span>
+		</a>
+		<ul class="flex items-center gap-4 sm:gap-7">
+			{navItems.map((item) => (
+				<li class={item.desktopOnly ? "hidden sm:block" : undefined}>
+					<a href={`#${item.id}`} data-nav-target={item.id} class="nav-link block py-3 text-sm sm:text-base font-medium text-ink-soft hover:text-ink">
 						{item.label}
 					</a>
 				</li>
@@ -34,66 +24,56 @@ const navItems = [
 	</nav>
 </header>
 
+<style>
+	header {
+		transition: background-color 200ms;
+	}
+
+	header[data-scrolled] {
+		background: rgb(255 255 255 / 0.88);
+		backdrop-filter: blur(14px);
+	}
+
+	.nav-link {
+		text-underline-offset: 7px;
+		text-decoration-thickness: 2px;
+	}
+
+	.nav-link[aria-current] {
+		color: var(--color-ink);
+		text-decoration-line: underline;
+		text-decoration-color: var(--color-ember);
+	}
+</style>
+
 <script>
 	const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-nav-target]"));
-	const sections = links
-		.map((link) => {
-			const id = link.dataset.navTarget;
-			return id ? { id, link, el: document.getElementById(id) } : null;
-		})
-		.filter((item): item is { id: string; link: HTMLAnchorElement; el: HTMLElement } => Boolean(item?.el));
 
-	let activeId = sections[0]?.id ?? "";
+	// The bar is clear over the hero gradient and turns white once content scrolls under it.
+	const header = document.getElementById("site-header");
+	const markScrolled = () => header?.toggleAttribute("data-scrolled", window.scrollY > 24);
+	window.addEventListener("scroll", markScrolled, { passive: true });
+	markScrolled();
 
-	const applyActive = (id: string) => {
-		if (!id || id === activeId) return;
-		activeId = id;
-		for (const item of sections) {
-			const isCurrent = item.id === id;
-			item.link.classList.toggle("bg-[#0f0f0f]", isCurrent);
-			item.link.classList.toggle("text-white", isCurrent);
-			item.link.classList.toggle("text-[#0f0f0f]", !isCurrent);
-			item.link.classList.toggle("hover:bg-[#f5f5f5]", !isCurrent);
-			if (isCurrent) {
-				item.link.setAttribute("aria-current", "location");
-			} else {
-				item.link.removeAttribute("aria-current");
+	const setCurrent = (id: string | null) => {
+		for (const link of links) {
+			if (link.dataset.navTarget === id) link.setAttribute("aria-current", "location");
+			else link.removeAttribute("aria-current");
+		}
+	};
+
+	// A section is current while it crosses a thin band in the upper third of the screen.
+	const observer = new IntersectionObserver(
+		(entries) => {
+			for (const entry of entries) {
+				if (entry.isIntersecting) setCurrent(entry.target.id);
 			}
-		}
-	};
+		},
+		{ rootMargin: "-30% 0px -69% 0px" },
+	);
 
-	const updateActiveSection = () => {
-		if (sections.length === 0) return;
-
-		const scrollBottom = window.scrollY + window.innerHeight;
-		const docHeight = document.documentElement.scrollHeight;
-		if (scrollBottom >= docHeight - 40) {
-			applyActive(sections[sections.length - 1].id);
-			return;
-		}
-
-		const offset = 140;
-		let current = sections[0].id;
-		for (const item of sections) {
-			const rect = item.el.getBoundingClientRect();
-			if (rect.top <= offset) {
-				current = item.id;
-			}
-		}
-		applyActive(current);
-	};
-
-	let ticking = false;
-	const onScroll = () => {
-		if (ticking) return;
-		ticking = true;
-		requestAnimationFrame(() => {
-			updateActiveSection();
-			ticking = false;
-		});
-	};
-
-	window.addEventListener("scroll", onScroll, { passive: true });
-	window.addEventListener("resize", onScroll, { passive: true });
-	updateActiveSection();
+	for (const id of ["home", ...links.map((link) => link.dataset.navTarget ?? "")]) {
+		const section = document.getElementById(id);
+		if (section) observer.observe(section);
+	}
 </script>

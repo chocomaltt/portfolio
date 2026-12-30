@@ -1,20 +1,15 @@
 ---
-title: EEG-Based Biometric System
-type: Thesis Project
-category: AI & ML
+title: EEG biometric system
+type: Bachelor’s thesis
 featured: true
-metrics:
-  - value: "99.92%"
-    label: "Auth Accuracy"
-  - value: "0.55%"
-    label: "Equal Error Rate"
-  - value: "0.36s"
-    label: "Mean Latency"
-hasImage: false
-description: Built an EEG embedding and Qdrant/HNSW vector-search pipeline for biometric verification, achieving up to 99.92% authentication accuracy with an EER of 0.55% and 0.36 s mean latency.
+order: 2
+description: Recognizes a person from their brainwaves, the way a phone recognizes a fingerprint.
 date: 2026-01-01
 role: Machine Learning Engineer
-stack: ["Python", "PyTorch", "NumPy", "Qdrant", "Weights and Biases", "Docker"]
 sourceModel: https://github.com/chocomaltt/eeg-biometric-system
+stack: ["Python", "PyTorch", "Qdrant", "Weights & Biases"]
 ---
 
+I trained a CNN-LSTM model on recordings from 109 people and tested it over 360 training runs. The best setup named the right person **99.92% of the time** in about half a second, with a 0.67% equal error rate.
+
+New people can enroll without retraining the model.

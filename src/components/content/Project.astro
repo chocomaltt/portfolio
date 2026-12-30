@@ -1,63 +1,80 @@
 ---
 import { getCollection } from "astro:content";
 import type { Project } from "@/model/projects";
-import ProjectShowcase, {
-    type ProjectCategory,
-    type ShowcaseProject,
-} from "@/components/ProjectShowcase";
+import ProjectCard from "../ProjectCard.astro";
+import EegTraces from "../EegTraces.astro";
+import ChatSketch from "../ChatSketch.astro";
 
-const inferCategory = (type: string): ProjectCategory => {
-    const lower = type.toLowerCase();
-    if (lower.includes("analytics") || lower.includes("data")) return "Data Analytics";
-    if (lower.includes("mobile") || lower.includes("website") || lower.includes("web")) return "Web & Mobile";
-    return "AI & ML";
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const others = projects.filter((project) => !project.data.featured);
+
+const find = (title: string): Project => {
+	const project = projects.find((entry) => entry.data.title === title);
+	if (!project) throw new Error(`No project titled "${title}" in src/content/projects`);
+	return project;
 };
 
-const monthYearFormatter = new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-});
+const faceCount = find("FaceCount");
+const eeg = find("EEG biometric system");
+const doTalk = find("DoTalk");
+const f1 = find("F1 telemetry analytics");
+const bikinKonten = find("BikinKonten");
 
-const personalProjects = await getCollection("projects");
-const sortedProjects: ShowcaseProject[] = personalProjects
-    .sort((a: Project, b: Project) => b.data.date.getTime() - a.data.date.getTime())
-    .map((project: Project) => ({
-        slug: project.slug,
-        title: project.data.title,
-        type: project.data.type,
-        category: project.data.category ?? inferCategory(project.data.type),
-        featured: project.data.featured,
-        metrics: project.data.metrics,
-        role: project.data.role,
-        hasImage: project.data.hasImage,
-        imageSrc: project.data.hasImage
-            ? project.data.image ?? `/assets/projects/${project.slug.toLowerCase()}.webp`
-            : undefined,
-        year: String(project.data.date.getUTCFullYear()),
-        monthYear: monthYearFormatter.format(project.data.date),
-        description: project.data.description,
-        demo: project.data.demo,
-        sourceModel: project.data.sourceModel,
-        sourceClient: project.data.sourceClient,
-        sourceServer: project.data.sourceServer,
-        sourceColab: project.data.sourceColab,
-        stack: project.data.stack,
-        contributors: project.data.contributors,
-    }));
+const sources = ({ data }: Project) =>
+	[
+		{ href: data.sourceModel ?? data.sourceClient, label: "Code" },
+		{ href: data.sourceColab, label: "Colab" },
+	].filter((link) => link.href);
 ---
 
-<section class="w-full overflow-hidden relative bg-white py-12 md:py-16 lg:py-20 scroll-mt-20" id="projects">
-    <div class="w-full max-w-[1280px] mx-auto px-5 md:px-10 lg:px-16 xl:px-20 flex flex-col gap-8 md:gap-10 items-start">
-        <div class="flex flex-col gap-2 w-full">
-            <h2 class="text-2xl md:text-3xl lg:text-4xl xl:text-[40px] font-medium leading-[1.2] tracking-[-0.02em] text-[#0f0f0f]">
-                <span class="text-[#e37125]">Projects</span> Showcase
-            </h2>
-            <p class="text-sm md:text-base text-[#717680]">
-                Selected work across data analytics, AI/ML engineering, and full-stack applications.
-            </p>
-        </div>
+<section class="py-20 md:py-28" id="projects">
+	<div class="wrap flex flex-col gap-10 md:gap-14">
+		<h2 class="section-title max-w-[18ch]">Things I’ve built</h2>
 
-        <ProjectShowcase projects={sortedProjects} client:visible />
-    </div>
+		<div class="grid gap-5 md:gap-6 lg:grid-cols-12">
+			<ProjectCard project={faceCount} tone="periwinkle" layout="wide" class="lg:col-span-12">
+				{/* The panel continues the flat blue at the top edge of the artwork. */}
+				<div class="absolute inset-0 bg-[#618df9]"></div>
+				<img src={faceCount.data.image!} alt="Three phone screens from the FaceCount app: event details, a list of events and a welcome form" width="1400" height="788" loading="lazy" decoding="async" class="absolute bottom-0 left-1/2 w-[125%] max-w-none -translate-x-1/2" />
+				<div class="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-periwinkle to-transparent mix-blend-multiply"></div>
+			</ProjectCard>
+
+			<ProjectCard project={eeg} tone="ink" class="lg:col-span-7">
+				<div class="absolute inset-0"><EegTraces /></div>
+			</ProjectCard>
+
+			<ProjectCard project={doTalk} tone="peach" class="lg:col-span-5">
+				<div class="absolute inset-0 px-6 pt-6 sm:px-9"><ChatSketch /></div>
+			</ProjectCard>
+
+			<ProjectCard project={f1} tone="lilac" class="lg:col-span-5">
+				<img src={f1.data.image!} alt="Track map of the Hungaroring, colored by which driver was faster in each part of the lap" width="795" height="813" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-contain pt-5 mix-blend-multiply" />
+			</ProjectCard>
+
+			<ProjectCard project={bikinKonten} tone="periwinkle" class="lg:col-span-7">
+				<img src={bikinKonten.data.image!} alt="BikinKonten’s editor, with a generated video of a boy in school uniform" width="1400" height="788" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover object-left-top" />
+			</ProjectCard>
+		</div>
+
+		<div class="grid gap-x-10 gap-y-8 pt-4 lg:grid-cols-[1fr_2.2fr]">
+			<h3 class="text-2xl font-bold tracking-[-0.025em]">More projects</h3>
+			<ul class="flex flex-col gap-8">
+				{others.map((project) => (
+					<li class="flex flex-col gap-1.5">
+						<p class="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+							<span class="text-lg font-semibold">{project.data.title}</span>
+							{sources(project).map((link) => (
+								<a class="link text-[0.9375rem]" href={link.href!} target="_blank" rel="noopener noreferrer">
+									{link.label}<span class="sr-only"> for {project.data.title}</span>
+								</a>
+							))}
+						</p>
+						<p class="max-w-[62ch] leading-[1.65] text-ink-soft">
+							{project.data.description} Made with {project.data.stack.join(", ")}.
+						</p>
+					</li>
+				))}
+			</ul>
+		</div>
+	</div>
 </section>

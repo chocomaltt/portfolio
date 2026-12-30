@@ -1,0 +1,32 @@
+---
+/* Illustration only: generated waves in the style of an EEG recording, one channel picked out. */
+const WIDTH = 720;
+const CHANNELS = 7;
+const PICKED = 3;
+
+const trace = (channel: number) => {
+	const base = 34 + channel * 38;
+	const points: string[] = [];
+	for (let x = 0; x <= WIDTH; x += 4) {
+		const t = x / 34 + channel * 1.7;
+		const envelope = 0.55 + 0.45 * Math.sin(x / 97 + channel * 2.3);
+		const y =
+			base +
+			envelope * (9 * Math.sin(t * 2.1) + 6 * Math.sin(t * 4.7 + channel) + 4 * Math.sin(t * 9.3 + channel * 3));
+		points.push(`${x} ${y.toFixed(1)}`);
+	}
+	return `M${points.join("L")}`;
+};
+---
+
+<svg viewBox={`0 0 ${WIDTH} 300`} preserveAspectRatio="xMidYMid slice" class="h-full w-full" aria-hidden="true" fill="none">
+	{Array.from({ length: CHANNELS }, (_, i) => (
+		<path
+			d={trace(i)}
+			stroke={i === PICKED ? "var(--color-ember)" : "#fff"}
+			stroke-opacity={i === PICKED ? 1 : 0.28}
+			stroke-width={i === PICKED ? 3 : 1.75}
+			stroke-linejoin="round"
+		/>
+	))}
+</svg>

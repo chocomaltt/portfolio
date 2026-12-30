@@ -11,5 +11,10 @@ export default defineConfig({
       plugins: [tailwindcss()]
 	},
 
+  // Portrait photos live on Google Drive and are copied into the build (see src/data/photos.ts).
+  image: {
+      domains: ['lh3.googleusercontent.com']
+	},
+
   integrations: [react(), mdx()]
 });

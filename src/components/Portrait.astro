@@ -1,0 +1,173 @@
+---
+import FacePhoto from "./FacePhoto.astro";
+import { photos } from "@/data/photos";
+---
+
+<div class="carousel relative" role="group" aria-roledescription="carousel" aria-label="Photos of Reza" data-carousel>
+	<div class="track flex overflow-x-auto overflow-y-hidden" data-track>
+		{photos.map((photo, i) => (
+			<div
+				class="slide w-full shrink-0"
+				role="group"
+				aria-roledescription="slide"
+				aria-label={`${i + 1} of ${photos.length}`}
+				data-slide
+				data-active={i === 0 ? "" : undefined}
+			>
+				<FacePhoto photo={photo} priority={i === 0} />
+			</div>
+		))}
+	</div>
+
+	<div class="controls absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center rounded-full bg-white/90 px-1.5" data-controls hidden>
+		{photos.map((_, i) => (
+			<button type="button" class="control" aria-label={`Show photo ${i + 1}`} aria-current={i === 0 ? "true" : undefined} data-go={i}>
+				<span class="pip"></span>
+			</button>
+		))}
+		<button type="button" class="control" aria-label="Pause photos" data-toggle>
+			<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+				<path class="pause" d="M4 2.5h2.75v11H4zM9.25 2.5H12v11H9.25z"></path>
+				<path class="play" d="M4.5 2.2v11.6L13.5 8z"></path>
+			</svg>
+		</button>
+	</div>
+</div>
+
+<style>
+	.track {
+		scroll-snap-type: x mandatory;
+		overscroll-behavior-x: contain;
+		scrollbar-width: none;
+	}
+
+	.track::-webkit-scrollbar {
+		display: none;
+	}
+
+	.slide {
+		scroll-snap-align: center;
+		scroll-snap-stop: always;
+	}
+
+	.control {
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2.25rem;
+		color: var(--color-ink);
+		cursor: pointer;
+	}
+
+	.pip {
+		width: 0.625rem;
+		height: 0.625rem;
+		border-radius: 999px;
+		background: rgb(24 32 82 / 0.3);
+		transition: width 200ms, background-color 200ms;
+	}
+
+	[aria-current] .pip {
+		width: 1.25rem;
+		background: var(--color-ink);
+	}
+
+	.carousel:not([data-paused]) .play,
+	.carousel[data-paused] .pause {
+		display: none;
+	}
+
+	/* The box finds the face, then names it, each time a photo arrives. */
+	@media (prefers-reduced-motion: no-preference) {
+		.slide[data-active] :global(.box) {
+			animation: lock-on 900ms cubic-bezier(0.2, 0.9, 0.25, 1) 350ms both;
+		}
+
+		.slide[data-active] :global(.found) {
+			animation: appear 300ms ease-out 1150ms both;
+		}
+
+		.carousel[data-ready] .slide:not([data-active]) :global(:is(.box, .found)) {
+			opacity: 0;
+		}
+	}
+
+	@keyframes lock-on {
+		from { opacity: 0; transform: scale(1.9); }
+		to { opacity: 1; transform: none; }
+	}
+
+	@keyframes appear {
+		from { opacity: 0; }
+		to { opacity: 1; }
+	}
+</style>
+
+<script>
+	const SECONDS_PER_PHOTO = 6;
+
+	const carousel = document.querySelector<HTMLElement>("[data-carousel]");
+	const track = carousel?.querySelector<HTMLElement>("[data-track]");
+	const controls = carousel?.querySelector<HTMLElement>("[data-controls]");
+	const toggle = carousel?.querySelector<HTMLButtonElement>("[data-toggle]");
+
+	if (carousel && track && controls && toggle) {
+		const slides = Array.from(track.querySelectorAll<HTMLElement>("[data-slide]"));
+		const pips = Array.from(controls.querySelectorAll<HTMLButtonElement>("[data-go]"));
+		const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+		let current = 0;
+		let onScreen = true;
+
+		const setPaused = (paused: boolean) => {
+			carousel.toggleAttribute("data-paused", paused);
+			toggle.setAttribute("aria-label", paused ? "Play photos" : "Pause photos");
+		};
+
+		const show = (index: number) => {
+			track.scrollTo({ left: index * track.clientWidth, behavior: calm.matches ? "auto" : "smooth" });
+		};
+
+		const markActive = (index: number) => {
+			current = index;
+			slides.forEach((slide, i) => slide.toggleAttribute("data-active", i === index));
+			pips.forEach((pip, i) => {
+				if (i === index) pip.setAttribute("aria-current", "true");
+				else pip.removeAttribute("aria-current");
+			});
+		};
+
+		// Swipes and button presses both end as a scroll, so the scroll position decides what is active.
+		const slideObserver = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					const index = slides.indexOf(entry.target as HTMLElement);
+					if (entry.isIntersecting && index !== current) markActive(index);
+				}
+			},
+			{ root: track, threshold: 0.6 },
+		);
+		slides.forEach((slide) => slideObserver.observe(slide));
+
+		new IntersectionObserver(([entry]) => (onScreen = entry.isIntersecting), { threshold: 0.3 }).observe(carousel);
+
+		// Once a visitor takes over, the photos stop changing by themselves.
+		pips.forEach((pip, i) =>
+			pip.addEventListener("click", () => {
+				setPaused(true);
+				show(i);
+			}),
+		);
+		track.addEventListener("pointerdown", () => setPaused(true));
+		toggle.addEventListener("click", () => setPaused(!carousel.hasAttribute("data-paused")));
+
+		window.setInterval(() => {
+			const held = carousel.matches(":hover") || carousel.matches(":focus-within");
+			if (carousel.hasAttribute("data-paused") || held || !onScreen || document.hidden) return;
+			show((current + 1) % slides.length);
+		}, SECONDS_PER_PHOTO * 1000);
+
+		setPaused(calm.matches);
+		controls.hidden = false;
+		carousel.toggleAttribute("data-ready", true);
+	}
+</script>

@@ -8,10 +8,12 @@ interface Props {
 }
 
 const {
-	title = "Reza Arya Wijaya — Data Analyst, AI & ML Engineer",
-	description = "Portfolio of Reza Arya Wijaya — Data Analyst, AI Engineer, and ML Engineer shipping data-driven products from model experiments and analytics pipelines to production APIs.",
+	title = "Reza Arya Wijaya | AI & Machine Learning Engineer",
+	description = "Reza Arya Wijaya is an AI and machine learning engineer in Indonesia who builds LLM agents, deep learning models and the services that run them.",
 } = Astro.props;
 const canonicalUrl = "https://reza-portfolio.my.id/";
+const previewImage = new URL("/og.jpg", canonicalUrl).href;
+const previewAlt = "Portrait of Reza Arya Wijaya with a face-detection box, next to the words: I learn fast and build AI you can try yourself.";
 ---
 
 <!doctype html>
@@ -21,7 +23,7 @@ const canonicalUrl = "https://reza-portfolio.my.id/";
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<meta name="theme-color" content="#ffffff" />
+		<meta name="theme-color" content="#dedce7" />
 		<link rel="canonical" href={canonicalUrl} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
@@ -30,16 +32,21 @@ const canonicalUrl = "https://reza-portfolio.my.id/";
 		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
+		<meta property="og:image" content={previewImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={previewAlt} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={previewImage} />
 
-		<!-- Fonts (non-blocking fallback alongside native SF Pro) -->
+		<!-- Plus Jakarta Sans, drawn by the Indonesian foundry Tokotype -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
 			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap"
 		/>
 
 		<!-- Google Tag Manager / GA4 -->
@@ -51,7 +58,10 @@ const canonicalUrl = "https://reza-portfolio.my.id/";
 		</script>
 		<script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-WRTMGDSL"></script>
 	</head>
-	<body class="bg-white text-[#0f0f0f] overflow-x-hidden">
+	<body class="bg-white text-ink overflow-x-hidden">
+		<a href="#projects" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-white focus:px-4 focus:py-3 focus:font-semibold">
+			Skip to projects
+		</a>
 		<!-- Google Tag Manager (noscript) -->
 		<noscript>
 			<iframe
@@ -66,5 +76,6 @@ const canonicalUrl = "https://reza-portfolio.my.id/";
 		<main>
 			<slot />
 		</main>
+		<slot name="footer" />
 	</body>
 </html>

@@ -1,16 +1,18 @@
 ---
 import Layout from "../layouts/main.astro";
 import Home from "@/components/content/Home.astro";
-import About from "@/components/content/About.astro";
-import Experience from "@/components/content/Experience.astro";
 import Project from "@/components/content/Project.astro";
+import Story from "@/components/content/Story.astro";
+import Working from "@/components/content/Working.astro";
+import Experience from "@/components/content/Experience.astro";
 import Footer from "@/components/content/Footer.astro";
 ---
 
 <Layout>
 	<Home />
-	<About />
-	<Experience />
 	<Project />
-	<Footer />
+	<Story />
+	<Working />
+	<Experience />
+	<Footer slot="footer" />
 </Layout>
